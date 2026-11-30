@@ -10,7 +10,10 @@ from models.conversation import Conversation
 from models.github import RepoBlob, RepoFile, RepoChunk
 
 from db.database import AsyncSessionLocal
-from tools.repository_tools import get_repository_structure, search_repository
+from tools.repository_tools import( 
+get_repository_structure, search_repository,
+search_file_paths
+)
 
 
 async def main():
@@ -22,25 +25,35 @@ async def main():
         #     db=db,
         #     repo_id=repo_id,
         #     branch="main",
-        #     path="/server/services/agent",
+        #     path="/agent",
         # )
         # print("=== Repository Structure ===")
         # print(json.dumps(res, indent=2))
 
         # 2. Test search_repository
-        search_res = await search_repository(
+        # search_res = await search_repository(
+        #     db=db,
+        #     repo_id=repo_id,
+        #     branch="main",
+        #     query="get_repository_structure",  # change to any query you want to test
+        #     limit=5,
+        # )
+        # print("=== Search Results ===")
+        # for i, item in enumerate(search_res, start=1):
+        #     print(f"\n[{i}] {item['path']} :: {item['name']} (lines {item['start_line']}-{item['end_line']}) | score: {item['score']:.4f}")
+        #     print("-" * 70)
+        #     print(item["content"])
+        # print(json.dumps(search_res, indent=2))
+
+        # 3. Test search_file_paths
+        path_res = await search_file_paths(
             db=db,
             repo_id=repo_id,
             branch="main",
-            query="get_repository_structure",  # change to any query you want to test
-            limit=5,
+            query="docker",  # change to any filename or path fragment
         )
-        print("=== Search Results ===")
-        for i, item in enumerate(search_res, start=1):
-            print(f"\n[{i}] {item['path']} :: {item['name']} (lines {item['start_line']}-{item['end_line']}) | score: {item['score']:.4f}")
-            print("-" * 70)
-            print(item["content"])
-        # print(json.dumps(search_res, indent=2))
+        print("=== File Path Search ===")
+        print(json.dumps(path_res, indent=2))
 
 
 if __name__ == "__main__":

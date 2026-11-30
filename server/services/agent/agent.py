@@ -8,14 +8,17 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from services.llm.gateway import LLMGateway
 from tools.definitions import AVAILABLE_TOOLS
-from tools.repository_tools import search_repository
+from tools.repository_tools import (
+    search_repository,
+    get_repository_structure,
+    search_file_paths
+)
 from prompts.agent_prompts import AGENT_SYSTEM_PROMPT
 
 logger = logging.getLogger(__name__)
 
 llm = LLMGateway()
 MAX_TOOL_ITERATIONS = 3
-
 
 async def _call_tool(
     name: str,
@@ -31,7 +34,55 @@ async def _call_tool(
         if not isinstance(args, dict):
             raise ValueError("Tool arguments must be a JSON object")
 
-        if name == "search_repository":
+        if name == "get_repository_structure":
+            unexpected = set(args) - {"path"}
+            if unexpected:
+                raise ValueError(
+                    f"Unexpected tool arguments: {', '.join(sorted(unexpected))}"
+                )
+
+            path = args.get("path")
+            if path is not None and not isinstance(path, str):
+                raise ValueError("`path` must be a string")
+
+            result = await get_repository_structure(
+                db=db,
+                repo_id=repo_id,
+                branch=branch,
+                path=path,
+            )
+            
+
+        elif name == "search_repository":
+            query = args.get("query")
+            
+            if not isinstance(query, str) or not query.strip():
+                raise ValueError("A non-empty query is required")
+            
+            if set(args) != {"query"}:
+                raise ValueError("Unexpected tool arguments")
+
+            search = await search_repository(
+                db=db,
+                repo_id=repo_id,
+                branch=branch,
+                query=query.strip(),
+            )
+
+            formatted = "\n\n".join(
+                f"[{i}] {item['path']} :: {item['name']} "
+                f"(lines {item['start_line']}-{item['end_line']}) | score: {item['score']:.4f}\n"
+                f"```\n{item['content'].rstrip()}\n```"
+                for i, item in enumerate(search, start=1)
+            )
+            result = formatted
+
+
+            logger.info("Tool response (%d results)", len(result))
+
+
+        
+        elif name == "search_file_paths":
             query = args.get("query")
 
             if not isinstance(query, str) or not query.strip():
@@ -40,18 +91,18 @@ async def _call_tool(
             if set(args) != {"query"}:
                 raise ValueError("Unexpected tool arguments")
 
-            result = await search_repository(
+            result = await search_file_paths(
                 db=db,
                 repo_id=repo_id,
                 branch=branch,
-                query=query.strip(),
+                query=query,
             )
 
+        else:
+            return json.dumps({"error": f"Unknown tool: {name}"})
+
         logger.info("Tool response: %s", result)
-
         return json.dumps(result, default=str)
-
-        return json.dumps({"error": f"Unknown tool: {name}"})
 
     except (json.JSONDecodeError, ValueError) as exc:
         return json.dumps({"error": str(exc)})

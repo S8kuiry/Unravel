@@ -1,19 +1,30 @@
-from  uuid import UUID
+from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from services.search.hybrid_search import hybrid_search
-from crud.github import GITHUB_API_URL, make_client  # adjust import path if needed
+
 from models.github import RepoFile, Repository
-from .tool_helper import _build_structure_response
+from services.search.hybrid_search import hybrid_search
+from .tool_helper import (
+    _build_structure_response,
+    _fetch_github_tree_paths,
+)
+
+NOT_INDEXED_ERROR = (
+    "The repository hasn't been indexed yet. Please wait until "
+    "indexing is complete and try again, as I am unable to get "
+    "information right now."
+)
+
+# Cap path-search results to keep broad substring matches (e.g. ".py") from flooding context
+MAX_PATH_SEARCH_RESULTS = 50
 
 
 async def search_repository(
-        db:AsyncSession,
-        repo_id:UUID,
-        branch:str,
-        query:str,
-        limit: int = 5,
-
+    db: AsyncSession,
+    repo_id: UUID,
+    branch: str,
+    query: str,
+    limit: int = 5,
 ):
     results = await hybrid_search(
         db=db,
@@ -33,6 +44,7 @@ async def search_repository(
         }
         for item in results
     ]
+
 
 # Fix folder-tree and directory questions
 async def get_repository_structure(
@@ -69,32 +81,75 @@ async def get_repository_structure(
 
     if repo_row:
         owner, repo = repo_row
-        try:
-            async with make_client() as client:
-                response = await client.get(
-                    f"{GITHUB_API_URL}/repos/{owner}/{repo}/git/trees/{branch}",
-                    params={"recursive": "1"},
-                )
+        github_paths = await _fetch_github_tree_paths(owner, repo, branch)
+        if github_paths is not None:
+            return _build_structure_response(
+                all_paths=github_paths,
+                branch=branch,
+                prefix=prefix,
+            )
 
-            if response.status_code == 200:
-                data = response.json()
-                github_paths = sorted(
-                    item["path"]
-                    for item in data.get("tree", [])
-                    if item.get("type") == "blob"
-                )
-                return _build_structure_response(
-                    all_paths=github_paths,
-                    branch=branch,
-                    prefix=prefix,
-                )
-        except Exception:
-            pass
+    return {"error": NOT_INDEXED_ERROR}
 
-    return {
-        "error": (
-            "The repository hasn't been indexed yet. Please wait until "
-            "indexing is complete and try again, as I am unable to get "
-            "information right now."
+
+async def search_file_paths(
+    db: AsyncSession,
+    repo_id: UUID,
+    branch: str,
+    query: str,
+) -> dict:
+    """Find repository file paths matching a case-insensitive substring (DB first, GitHub tree fallback)."""
+    cleaned = query.strip()
+
+    # 1. Check if this branch is synced in DB
+    branch_exists = await db.execute(
+        select(RepoFile.id)
+        .where(
+            RepoFile.repo_id == repo_id,
+            RepoFile.branch == branch,
         )
-    }
+        .limit(1)
+    )
+    is_synced = branch_exists.scalar_one_or_none() is not None
+
+    if is_synced:
+        result = await db.execute(
+            select(RepoFile.path)
+            .where(
+                RepoFile.repo_id == repo_id,
+                RepoFile.branch == branch,
+                RepoFile.path.icontains(cleaned, autoescape=True),
+            )
+            .order_by(RepoFile.path)
+            .limit(MAX_PATH_SEARCH_RESULTS)
+        )
+        matches = list(result.scalars().all())
+        return {
+            "branch": branch,
+            "query": cleaned,
+            "count": len(matches),
+            "files": matches,
+        }
+
+    # 2. Fallback: fetch tree from GitHub using owner/name from Repository
+    repo_result = await db.execute(
+        select(Repository.owner, Repository.name).where(Repository.id == repo_id)
+    )
+    repo_row = repo_result.one_or_none()
+
+    if repo_row:
+        owner, repo = repo_row
+        github_paths = await _fetch_github_tree_paths(owner, repo, branch)
+        if github_paths is not None:
+            needle = cleaned.lower()
+            gh_matches = [p for p in github_paths if needle in p.lower()][
+                :MAX_PATH_SEARCH_RESULTS
+            ]
+            return {
+                "branch": branch,
+                "query": cleaned,
+                "count": len(gh_matches),
+                "files": gh_matches,
+            }
+
+    return {"error": NOT_INDEXED_ERROR}
