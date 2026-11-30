@@ -1,128 +1,65 @@
+
 import json
+import logging
 from typing import AsyncGenerator
 from uuid import UUID
 
-from groq import APIError as GroqAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from services.llm.gateway import LLMGateway
 from tools.definitions import AVAILABLE_TOOLS
 from tools.repository_tools import search_repository
-from services.context.builder import ContextBuilder
-from services.context.config import ContextConfig
-from services.context.token_counter import TokenCounter
-from services.context.summarizer import ConversationSummarizer
+from prompts.agent_prompts import AGENT_SYSTEM_PROMPT
+
+logger = logging.getLogger(__name__)
 
 llm = LLMGateway()
 MAX_TOOL_ITERATIONS = 3
 
 
-def _is_tool_choice_none_error(exc: GroqAPIError) -> bool:
-    combined = f"{exc} {getattr(exc, 'body', '')}".lower()
-    return "tool choice is none" in combined
+async def _call_tool(
+    name: str,
+    raw_args: str,
+    db: AsyncSession,
+    repo_id: UUID,
+    branch: str,
+) -> str:
 
-
-async def _force_direct_answer(messages: list[dict], max_tokens: int = 4096) -> str:
-    """Ask the model to answer directly without calling tools."""
-
-    nudge_messages = [
-        *messages,
-        {
-            "role": "user",
-            "content": (
-                "Do not call any tools. Answer directly using only "
-                "the information and context already available."
-            ),
-        },
-    ]
-
-    text = ""
-    try:
-        async for chunk in llm.generate_stream(
-            messages=nudge_messages,
-            tools=None,
-            max_tokens=max_tokens,
-        ):
-            if chunk["type"] == "content":
-                text += chunk["content"]
-    except GroqAPIError as exc:
-        if not _is_tool_choice_none_error(exc):
-            raise
-        # If tool/tool_call messages are confusing the model, retry with plain text turns only.
-        plain_messages = [
-            m for m in messages
-            if m.get("role") in ("user", "assistant") and m.get("content")
-        ]
-        plain_messages.append({
-            "role": "user",
-            "content": "Answer directly in plain text only using what you already know.",
-        })
-        async for chunk in llm.generate_stream(
-            messages=plain_messages,
-            tools=None,
-            max_tokens=max_tokens,
-        ):
-            if chunk["type"] == "content":
-                text += chunk["content"]
-
-    return text.strip()
-
-
-async def _collect_turn(
-    messages: list[dict],
-    tools: list | None,
-    *,
-    max_tokens: int = 4096,
-    _retried: bool = False,
-) -> tuple[str, list[dict]]:
-    text = ""
-    calls: dict[int, dict] = {}
-    kwargs: dict = {"messages": messages, "max_tokens": max_tokens}
-    if tools:
-        kwargs["tools"] = tools
-        kwargs["tool_choice"] = "auto"
-
-    try:
-        async for chunk in llm.generate_stream(**kwargs):
-            if chunk["type"] == "content":
-                text += chunk["content"]
-            elif chunk["type"] == "tool_call":
-                c = calls.setdefault(
-                    chunk["index"],
-                    {"id": "", "type": "function", "function": {"name": "", "arguments": ""}},
-                )
-                if chunk.get("id"):
-                    c["id"] = chunk["id"]
-                if chunk.get("name"):
-                    c["function"]["name"] += chunk["name"]
-                if chunk.get("arguments"):
-                    c["function"]["arguments"] += chunk["arguments"]
-    except GroqAPIError as exc:
-        if _is_tool_choice_none_error(exc) and not _retried and AVAILABLE_TOOLS:
-            return await _collect_turn(messages, AVAILABLE_TOOLS, _retried=True)
-        if _is_tool_choice_none_error(exc):
-            forced = await _force_direct_answer(messages)
-            return forced, []
-        raise
-
-    return text, [calls[i] for i in sorted(calls)]
-
-
-async def _call_tool(name: str, raw_args: str, db: AsyncSession, repo_id: UUID, branch: str) -> str:
     try:
         args = json.loads(raw_args or "{}")
-    except json.JSONDecodeError:
-        return json.dumps({"error": f"Invalid arguments for {name}"})
 
-    # Add future tools as elif branches here.
-    if name == "search_repository":
-        query = (args.get("query") or "").strip()
-        if not query:
-            return json.dumps({"error": "Empty search query"})
-        res = await search_repository(db=db, repo_id=repo_id, branch=branch, query=query)
-        return json.dumps(res, default=str)
+        if not isinstance(args, dict):
+            raise ValueError("Tool arguments must be a JSON object")
 
-    raise ValueError(f"Unsupported tool: {name}")
+        if name == "search_repository":
+            query = args.get("query")
+
+            if not isinstance(query, str) or not query.strip():
+                raise ValueError("A non-empty query is required")
+
+            if set(args) != {"query"}:
+                raise ValueError("Unexpected tool arguments")
+
+            result = await search_repository(
+                db=db,
+                repo_id=repo_id,
+                branch=branch,
+                query=query.strip(),
+            )
+
+        logger.info("Tool response: %s", result)
+
+        return json.dumps(result, default=str)
+
+        return json.dumps({"error": f"Unknown tool: {name}"})
+
+    except (json.JSONDecodeError, ValueError) as exc:
+        return json.dumps({"error": str(exc)})
+
+    except Exception:
+        logger.exception("Tool execution failed: %s", name)
+        return json.dumps({"error": "Tool execution failed"})
+
 
 
 async def run_agent(
@@ -134,67 +71,50 @@ async def run_agent(
     user_message_id: UUID,
 ) -> AsyncGenerator[dict, None]:
 
-    # Initialize context services.
-    context_config = ContextConfig.from_env()
-
-    token_counter = TokenCounter(
-        chars_per_token=context_config.chars_per_token,
-        message_overhead=context_config.message_overhead,
-    )
-
-    summarizer = ConversationSummarizer(
-        llm_gateway=llm,
-        config=context_config,
-    )
-
-    context_builder = ContextBuilder(
-        token_counter=token_counter,
-        summarizer=summarizer,
-        config=context_config,
-    )
-
-    tools = AVAILABLE_TOOLS or None
-    answer = ""
+    messages = [
+        {"role": "system", "content": AGENT_SYSTEM_PROMPT},
+        {"role": "user", "content": message},
+    ]
 
     yield {"type": "agent_status", "status": "thinking"}
 
-    # Load conversation history and build the initial context.
-    context_result = await context_builder.build_initial_context(
-        db=db,
-        conversation_id=conversation_id,
-        current_message_id=user_message_id,
-        current_message=message,
-        tools=tools,
-    )
-
-    messages = context_result.messages
-
     for _ in range(MAX_TOOL_ITERATIONS):
 
-        # Recheck context before every LLM request.
-        context_result = await context_builder.fit_context(
+        response = await llm.generate(
             messages=messages,
-            tools=tools,
+            tools=AVAILABLE_TOOLS,
+            tool_choice="auto",
         )
+        logger.info("LLM response: %s", response)
 
-        messages = context_result.messages
+        tool_calls = response.tool_calls or []
 
-        text, tool_calls = await _collect_turn(
-            messages, tools, max_tokens=context_config.output_reserve
-        )
-
+        # Model has finished answering.
         if not tool_calls:
-            answer = text.strip()
+            answer = (response.content or "").strip()
             break
 
+        # Preserve the assistant's tool-call request.
         messages.append({
             "role": "assistant",
-            "content": None,
-            "tool_calls": tool_calls,
+            "content": response.content,
+            "tool_calls": [
+                {
+                    "id": call.id,
+                    "type": "function",
+                    "function": {
+                        "name": call.function.name,
+                        "arguments": call.function.arguments,
+                    },
+                }
+                for call in tool_calls
+            ],
         })
 
+        # Execute requested tools.
         for call in tool_calls:
-            name = call["function"]["name"]
+
+            name = call.function.name
 
             yield {
                 "type": "agent_status",
@@ -203,40 +123,38 @@ async def run_agent(
             }
 
             output = await _call_tool(
-                name,
-                call["function"]["arguments"],
-                db,
-                repo_id,
-                branch,
+                name=name,
+                raw_args=call.function.arguments,
+                db=db,
+                repo_id=repo_id,
+                branch=branch,
             )
 
             messages.append({
                 "role": "tool",
-                "tool_call_id": call["id"],
+                "tool_call_id": call.id,
                 "name": name,
                 "content": output,
             })
 
-        yield {
-            "type": "agent_status",
-            "status": "generating_answer",
-        }
+        yield {"type": "agent_status", "status": "thinking"}
+
+    else:
+        # Iteration limit reached. Get a final answer without tools.
+        messages.append({
+            "role": "user",
+            "content": (
+                "Stop searching. Answer using the repository "
+                "evidence already available. State clearly if "
+                "the evidence is insufficient."
+            ),
+        })
+
+        response = await llm.generate(messages=messages)
+        answer = (response.content or "").strip()
 
     if not answer:
-        # Fit context again before the direct-answer request.
-        context_result = await context_builder.fit_context(
-            messages=messages,
-            tools=None,
-        )
-
-        messages = context_result.messages
-
-        answer = await _force_direct_answer(messages, max_tokens=context_config.output_reserve)
-
-    if not answer:
-        raise RuntimeError(
-            "Agent completed without a non-empty answer"
-        )
+        raise RuntimeError("Agent produced an empty answer")
 
     yield {"type": "agent_token", "content": answer}
     yield {"type": "agent_done", "answer": answer}

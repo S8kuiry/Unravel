@@ -20,6 +20,8 @@ from models.github import Repository
 from services.agent.agent import run_agent
 
 
+logger = logging.getLogger(__name__)
+
 async def title_exists(
     db: AsyncSession,
     repo_id: UUID,

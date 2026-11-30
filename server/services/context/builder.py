@@ -1,4 +1,3 @@
-
 import logging
 from dataclasses import dataclass
 from uuid import UUID
@@ -6,7 +5,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models.conversation import Conversation, Message
+from models.conversation import Message
 from prompts.agent_prompts import AGENT_SYSTEM_PROMPT
 from services.context.config import ContextConfig
 from services.context.token_counter import TokenCounter
@@ -14,6 +13,14 @@ from services.context.summarizer import ConversationSummarizer
 
 
 logger = logging.getLogger(__name__)
+
+SUMMARY_PREFIX = "SUMMARY OF EARLIER CONVERSATION:\n"
+
+# Rough size of your summarizer prompt, reserved inside the summarizer cap.
+SUMMARIZER_PROMPT_OVERHEAD = 700
+
+# Each trim step keeps this fraction of the text.
+TRIM_RATIO = 0.75
 
 
 @dataclass
@@ -34,99 +41,9 @@ class ContextBuilder:
         self.summarizer = summarizer
         self.config = config
 
-    async def _compress_large_results(
-        self,
-        messages: list[dict],
-        available_tokens: int,
-    ) -> list[dict]:
-
-        messages = [dict(message) for message in messages]
-
-        total_tokens = self.token_counter.count_messages(messages)
-
-        while total_tokens > available_tokens:
-
-            candidates = [
-                (index, message)
-                for index, message in enumerate(messages)
-                if (
-                    message.get("role") in ("tool", "user", "assistant", "system")
-                    and isinstance(message.get("content"), str)
-                    and len(message["content"]) > 100
-                )
-            ]
-
-            if not candidates:
-                break
-
-            index, largest = max(
-                candidates,
-                key=lambda item: len(item[1]["content"]),
-            )
-
-            content = largest["content"]
-
-            target_tokens = max(
-                50,
-                self.token_counter.count_text(content) // 2,
-            )
-
-            compressed = await self.summarizer.result_summarizer(
-                content=content,
-                target_tokens=target_tokens,
-                content_type=largest.get("role", "general"),
-            )
-
-            # Stop if compression did not reduce the content.
-            if not compressed or len(compressed) >= len(content):
-                break
-
-            messages[index]["content"] = compressed
-
-            total_tokens = self.token_counter.count_messages(messages)
-
-        return messages
-
-    def _manual_truncate(
-        self,
-        messages: list[dict],
-        available_tokens: int,
-        tools: list[dict] | None = None,
-    ) -> list[dict]:
-
-        messages = [dict(message) for message in messages]
-
-        while self.token_counter.count_request(messages, tools) > available_tokens:
-
-            candidates = [
-                (index, message)
-                for index, message in enumerate(messages)
-                if (
-                    index > 0
-                    and message.get("role") in ("tool", "assistant", "user")
-                    and isinstance(message.get("content"), str)
-                    and len(message["content"]) > 100
-                )
-            ]
-
-            if not candidates:
-                break
-
-            index, largest = max(
-                candidates,
-                key=lambda item: len(item[1]["content"]),
-            )
-
-            content = largest["content"]
-            new_length = len(content) // 2
-
-            messages[index]["content"] = (
-                content[:new_length]
-                + "\n...[content truncated because context budget was exceeded]..."
-            )
-
-        return messages
-
+    # ------------------------------------------------------------------
+    # 1. Entry point: load history and build the normal context
+    # ------------------------------------------------------------------
     async def build_initial_context(
         self,
         db: AsyncSession,
@@ -136,18 +53,6 @@ class ContextBuilder:
         tools: list[dict] | None = None,
     ) -> ContextResult:
 
-        # Load the conversation.
-        result = await db.execute(
-            select(Conversation).where(
-                Conversation.id == conversation_id
-            )
-        )
-        conversation = result.scalar_one_or_none()
-
-        if conversation is None:
-            raise ValueError("Conversation not found.")
-
-        # Load all previous messages, excluding the current question.
         result = await db.execute(
             select(Message)
             .where(
@@ -156,235 +61,261 @@ class ContextBuilder:
             )
             .order_by(Message.created_at.asc(), Message.id.asc())
         )
-        history = list(result.scalars().all())
+        rows = list(result.scalars().all())
 
-        # Update the saved summary when necessary.
-        summary_result = await self._update_summary(
-            conversation=conversation,
-            history=history,
-        )
-        if summary_result is not None:
-            new_summary, summary_end = summary_result
-            conversation.summary = new_summary
-            conversation.summary_message_count = summary_end
-            await db.commit()
+        messages = [{"role": "system", "content": AGENT_SYSTEM_PROMPT}]
 
-        # Only messages not already covered by the summary
-        # need to be included as original conversation history.
-        summarized_count = conversation.summary_message_count or 0
-        recent_history = history[summarized_count:]
-
-        messages = [
-            {
-                "role": "system",
-                "content": AGENT_SYSTEM_PROMPT,
-            },
-        ]
-
-        if conversation.summary:
-            messages.append({
-                "role": "system",
-                "content": (
-                    "SUMMARY OF EARLIER CONVERSATION:\n"
-                    + conversation.summary
-                ),
-            })
-
-        for msg in recent_history:
-            if msg.role not in ("user", "agent") or not msg.content:
+        for row in rows:
+            if not row.content:
                 continue
+            if row.role == "user":
+                messages.append({"role": "user", "content": row.content})
+            elif row.role == "agent":
+                messages.append({"role": "assistant", "content": row.content})
 
-            messages.append({
-                "role": (
-                    "user" if msg.role == "user" else "assistant"
-                ),
-                "content": msg.content,
-            })
+        messages.append({"role": "user", "content": current_message})
 
-        # Always append the current question separately.
-        messages.append({
-            "role": "user",
-            "content": current_message,
-        })
+        return await self.fit_context(messages=messages, tools=tools)
 
-        return await self.fit_context(messages, tools)
-
-    async def _update_summary(
-        self,
-        conversation: Conversation,
-        history: list[Message],
-    ) -> tuple[str, int] | None:
-
-        summarized_count = conversation.summary_message_count or 0
-        recent_limit = self.config.recent_limit
-
-        # Keep the latest messages as original conversation history.
-        summary_end = max(0, len(history) - recent_limit)
-
-        if summary_end <= summarized_count:
-            return None
-
-        unsummarized = history[summarized_count:]
-
-        context_messages = [
-            {
-                "role": "user" if msg.role == "user" else "assistant",
-                "content": msg.content,
-            }
-            for msg in unsummarized
-            if msg.role in ("user", "agent") and msg.content
-        ]
-
-        current_token_count = (
-            self.token_counter.count_text(conversation.summary or "")
-            + self.token_counter.count_messages(context_messages)
-        )
-
-        if current_token_count <= self.config.summarize_threshold:
-            return None
-
-        messages_to_summarize = history[
-            summarized_count:summary_end
-        ]
-
-        summary_input = [
-            {
-                "role": "user" if msg.role == "user" else "assistant",
-                "content": msg.content,
-            }
-            for msg in messages_to_summarize
-            if msg.role in ("user", "agent") and msg.content
-        ]
-
-        if not summary_input:
-            return None
-
-        try:
-            new_summary = await self.summarizer.summarize(
-                messages=summary_input,
-                existing_summary=conversation.summary,
-            )
-
-            if not new_summary:
-                return None
-
-            logger.info(
-                "Updated summary for conversation %s. "
-                "Messages summarized: %s",
-                conversation.id,
-                summary_end,
-            )
-
-            return new_summary, summary_end
-
-        except Exception:
-            logger.exception(
-                "Failed to summarize conversation %s",
-                conversation.id,
-            )
-            return None
-
+    # ------------------------------------------------------------------
+    # 2. Orchestrator: fits -> send as is, else summarize and shrink
+    # ------------------------------------------------------------------
     async def fit_context(
         self,
         messages: list[dict],
         tools: list[dict] | None = None,
     ) -> ContextResult:
 
-        messages = [dict(message) for message in messages]
+        max_tokens = self.config.max_input_tokens
 
-        # Find the latest user question.
-        # It may not be the last message because tool results can follow it.
-        user_indices = [
-            i for i, msg in enumerate(messages)
-            if msg.get("role") == "user"
-        ]
+        tokens = self._count(messages, tools)
+        logger.info("ContextBuilder: input tokens = %s, limit = %s", tokens, max_tokens)
 
-        if not user_indices:
-            raise ValueError("No user question found in context.")
+        if tokens <= max_tokens:
+            return ContextResult(messages=messages, input_tokens=tokens)
 
-        available_tokens = (
-            self.config.input_budget
-            - self.config.output_reserve
-            - self.config.safety_margin
+        head, history, query, tool_block = self._split_messages(messages)
+        exchanges = self._group_exchanges(history)
+        raw_window = exchanges[-self.config.summary_window_exchanges:]
+
+        summary = None
+        if raw_window:
+            window = self._select_window(raw_window)
+            summary = await self._summarize(window)
+
+        return self._shrink_loop(
+            head=head,
+            summary=summary,
+            raw_window=raw_window,
+            query=query,
+            tool_block=tool_block,
+            tools=tools,
         )
 
-        def count_tokens():
-            return self.token_counter.count_request(
-                messages=messages,
-                tools=tools,
-            )
-
-        total_tokens = count_tokens()
-
-        # Remove oldest complete conversation turns first.
-        while total_tokens > available_tokens:
-
-            user_indices = [
-                i for i, msg in enumerate(messages)
-                if msg.get("role") == "user"
-            ]
-
-            # Never remove the latest user turn.
-            if len(user_indices) <= 1:
+    # ------------------------------------------------------------------
+    # 3. Split messages into the 4 protected/unprotected zones
+    # ------------------------------------------------------------------
+    def _split_messages(self, messages: list[dict]):
+        query_index = None
+        for i in range(len(messages) - 1, -1, -1):
+            if messages[i].get("role") == "user":
+                query_index = i
                 break
 
-            oldest_turn_start = user_indices[0]
-            next_turn_start = user_indices[1]
+        if query_index is None:
+            raise ValueError("No current user question found.")
 
-            del messages[oldest_turn_start:next_turn_start]
+        head_end = 0
+        while head_end < len(messages) and messages[head_end].get("role") == "system":
+            head_end += 1
 
-            total_tokens = count_tokens()
+        head = messages[:head_end]
+        history = [
+            m for m in messages[head_end:query_index]
+            if m.get("role") in ("user", "assistant")
+            and not m.get("tool_calls")
+            and isinstance(m.get("content"), str)
+            and m["content"]
+        ]
+        query = messages[query_index]
+        tool_block = messages[query_index + 1:]
 
-        # Remove the saved summary if more space is needed.
-        if total_tokens > available_tokens:
+        return head, history, query, tool_block
 
-            messages = [
-                msg for i, msg in enumerate(messages)
-                if not (
-                    i > 0
-                    and msg.get("role") == "system"
-                    and "SUMMARY OF EARLIER CONVERSATION:"
-                    in str(msg.get("content", ""))
+    # ------------------------------------------------------------------
+    # 4. Pair user + assistant messages into exchanges (1 exchange = 1 unit)
+    # ------------------------------------------------------------------
+    def _group_exchanges(self, history: list[dict]) -> list[list[dict]]:
+        exchanges: list[list[dict]] = []
+
+        for msg in history:
+            if msg["role"] == "user":
+                exchanges.append([msg])
+            elif exchanges and len(exchanges[-1]) == 1 and exchanges[-1][0]["role"] == "user":
+                exchanges[-1].append(msg)
+            else:
+                exchanges.append([msg])
+
+        return exchanges
+
+    # ------------------------------------------------------------------
+    # 5. Make the window fit the summarizer's own input limit
+    # ------------------------------------------------------------------
+    def _select_window(self, exchanges: list[list[dict]]) -> list[list[dict]]:
+        cap = self.config.summarizer_max_input_tokens - SUMMARIZER_PROMPT_OVERHEAD
+        window = [list(ex) for ex in exchanges]
+
+        while window:
+            if self._count(self._flatten(window), None) <= cap:
+                return window
+
+            # Too big: drop the oldest whole exchange.
+            if len(window) > 1:
+                window = window[1:]
+                continue
+
+            # One exchange alone is too big: cut the middle of its messages.
+            changed = False
+            trimmed = []
+            for msg in window[0]:
+                new_content = self._trim_text(msg["content"], TRIM_RATIO, middle=True)
+                if len(new_content) < len(msg["content"]):
+                    changed = True
+                    msg = {**msg, "content": new_content}
+                trimmed.append(msg)
+
+            window = [trimmed]
+            if not changed:
+                return window  # cannot shrink further; summarizer may fail -> fallback
+
+        return window
+
+    # ------------------------------------------------------------------
+    # 6. One fresh summary call, never raises
+    # ------------------------------------------------------------------
+    async def _summarize(self, window: list[list[dict]]) -> str | None:
+        try:
+            summary = await self.summarizer.summarize(
+                messages=self._flatten(window),
+            )
+        except Exception:
+            logger.exception("ContextBuilder: summarization failed")
+            return None
+
+        if not summary or not summary.strip():
+            logger.warning("ContextBuilder: summarizer returned empty output")
+            return None
+
+        return summary.strip()
+
+    # ------------------------------------------------------------------
+    # 7. The shrink ladder: never raises, never touches query/tool block
+    # ------------------------------------------------------------------
+    def _shrink_loop(
+        self,
+        head: list[dict],
+        summary: str | None,
+        raw_window: list[list[dict]],
+        query: dict,
+        tool_block: list[dict],
+        tools: list[dict] | None,
+    ) -> ContextResult:
+
+        max_tokens = self.config.max_input_tokens
+
+        if summary:
+            # Summary path: keep trimming the summary text until it fits.
+            text = summary
+            while text:
+                rebuilt = self._assemble(head, text, [], query, tool_block)
+                tokens = self._count(rebuilt, tools)
+                if tokens <= max_tokens:
+                    return ContextResult(messages=rebuilt, input_tokens=tokens)
+
+                shorter = self._trim_text(text, TRIM_RATIO)
+                if len(shorter) >= len(text):
+                    break
+                text = shorter
+        else:
+            # Fallback path (summarizer failed): raw exchanges, drop oldest whole one.
+            remaining = list(raw_window)
+            while remaining:
+                rebuilt = self._assemble(
+                    head, None, self._flatten(remaining), query, tool_block
                 )
-            ]
+                tokens = self._count(rebuilt, tools)
+                if tokens <= max_tokens:
+                    return ContextResult(messages=rebuilt, input_tokens=tokens)
+                remaining = remaining[1:]
 
-            total_tokens = count_tokens()
+        # Nothing left to remove except protected content.
+        rebuilt = self._assemble(head, None, [], query, tool_block)
+        tokens = self._count(rebuilt, tools)
 
-        # Try intelligent LLM-based compression first.
-        if total_tokens > available_tokens:
-
-            messages = await self._compress_large_results(
-                messages=messages,
-                available_tokens=available_tokens,
+        if tokens > max_tokens:
+            logger.warning(
+                "ContextBuilder: protected content alone is %s tokens (limit %s). "
+                "Sending anyway; the provider may reject it.",
+                tokens,
+                max_tokens,
             )
 
-            total_tokens = count_tokens()
+        return ContextResult(messages=rebuilt, input_tokens=tokens)
 
-        # Use manual truncation only if intelligent compression
-        # cannot bring the context within budget.
-        if total_tokens > available_tokens:
+    # ------------------------------------------------------------------
+    # 8. Build the final message order
+    # ------------------------------------------------------------------
+    def _assemble(
+        self,
+        head: list[dict],
+        summary: str | None,
+        raw_history: list[dict],
+        query: dict,
+        tool_block: list[dict],
+    ) -> list[dict]:
 
-            messages = self._manual_truncate(
-                messages=messages,
-                available_tokens=available_tokens,
-                tools=tools,
-            )
+        messages = list(head)
 
-            total_tokens = count_tokens()
+        if summary:
+            messages.append({
+                "role": "system",
+                "content": f"{SUMMARY_PREFIX}{summary}",
+            })
 
-        # Last resort: keep only the system prompt and latest user message.
-        # This always fits within the budget.
-        if total_tokens > available_tokens:
-            system_msgs = [
-                m for m in messages if m.get("role") == "system"
-            ]
-            user_msgs = [
-                m for m in messages if m.get("role") == "user"
-            ]
-            messages = system_msgs + user_msgs[-1:]
-            total_tokens = count_tokens()
+        messages.extend(raw_history)
+        messages.append(query)
+        messages.extend(tool_block)
 
-        return ContextResult(
-            messages=messages,
-            input_tokens=total_tokens,
+        return messages
+
+    # ------------------------------------------------------------------
+    # 9. Cut text by a ratio, on word boundaries
+    # ------------------------------------------------------------------
+    @staticmethod
+    def _trim_text(text: str, keep_ratio: float, middle: bool = False) -> str:
+        keep = int(len(text) * keep_ratio)
+        if keep < 1:
+            return ""
+
+        if not middle:
+            cut = text[:keep]
+            if len(cut) < len(text) and any(c.isspace() for c in cut):
+                cut = cut.rsplit(None, 1)[0]
+            return cut.rstrip()
+
+        half = keep // 2
+        return (
+            text[:half].rstrip()
+            + "\n...[trimmed]...\n"
+            + (text[-half:].lstrip() if half else "")
         )
+
+    # ------------------------------------------------------------------
+    # 10-11. Tiny helpers
+    # ------------------------------------------------------------------
+    def _count(self, messages: list[dict], tools: list[dict] | None) -> int:
+        return self.token_counter.count_request(messages=messages, tools=tools)
+
+    @staticmethod
+    def _flatten(exchanges: list[list[dict]]) -> list[dict]:
+        return [msg for exchange in exchanges for msg in exchange]

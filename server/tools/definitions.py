@@ -2,6 +2,32 @@ AVAILABLE_TOOLS = [
     {
         "type": "function",
         "function": {
+            "name": "get_repository_structure",
+            "description": (
+                "List file paths to inspect repository folder structure, "
+                "layout, or what files exist in a directory. Use for "
+                "structure questions—not for reading code or searching "
+                "functions (use `search_repository` for that)."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": (
+                            "Subdirectory prefix without slashes "
+                            "(e.g. 'server/services'). Omit for repo root."
+                        ),
+                    }
+                },
+                "required": [],
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "search_repository",
             "description": (
                 "Search the selected GitHub repository "

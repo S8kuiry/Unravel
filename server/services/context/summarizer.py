@@ -4,6 +4,7 @@ import logging
 from prompts.agent_prompts import (
     CONVERSATION_SUMMARY_PROMPT,
     RESULT_SUMMARY_PROMPT,
+    PROGRESS_SUMMARY_PROMPT
 )
 logger = logging.getLogger(__name__)
 
@@ -17,19 +18,12 @@ class ConversationSummarizer:
     async def summarize(
         self,
         messages: list[dict],
-        existing_summary: str | None = None,
     ) -> str:
 
         if not messages:
-            return existing_summary or ""
+            return ""
 
         conversation_text = self._format_messages(messages)
-
-        if existing_summary:
-            conversation_text = (
-                f"PREVIOUS SUMMARY:\n{existing_summary}\n\n"
-                f"NEW MESSAGES:\n{conversation_text}"
-            )
 
         prompt_messages = [
             {
@@ -42,25 +36,18 @@ class ConversationSummarizer:
             },
         ]
 
-        try:
-            response = await self.llm.generate(
-                messages=prompt_messages,
-                model=self.config.summary_model,
-                max_tokens=600,
-            )
-
-            summary = getattr(response, "content", None)
-
-            if isinstance(summary, str) and summary.strip():
-                return summary.strip()
-
-        except Exception:
-            logger.exception("Conversation summarization failed")
-
-        return self._fallback_summary(
-            messages,
-            existing_summary,
+        response = await self.llm.generate(
+            messages=prompt_messages,
+            model=self.config.summary_model,
+            max_tokens=500,
         )
+
+        summary = getattr(response, "content", None)
+
+        if isinstance(summary, str) and summary.strip():
+            return summary.strip()
+
+        return ""
 
     
     async def result_summarizer(
@@ -88,27 +75,49 @@ class ConversationSummarizer:
             },
         ]
 
-        try:
-            response = await self.llm.generate(
-                messages=prompt_messages,
-                model=self.config.summary_model,
-                max_tokens=target_tokens,
-            )
+        response = await self.llm.generate(
+            messages=prompt_messages,
+            model=self.config.summary_model,
+            max_tokens=target_tokens,
+        )
 
-            summary = getattr(response, "content", None)
+        summary = getattr(response, "content", None)
 
-            if isinstance(summary, str) and summary.strip():
-                return summary.strip()
+        if isinstance(summary, str) and summary.strip():
+            return summary.strip()
 
-        except Exception:
-            logger.exception(
-                "Result summarization failed for %s",
-                content_type,
-            )
-
-        # Keep original content if compression fails.
         return content
 
+    
+
+    
+    async def progress_summarizer(
+        self,
+        question: str,
+        partial_answer: str,
+    ) -> str:
+
+        prompt_messages = [
+            {"role": "system", "content": PROGRESS_SUMMARY_PROMPT},
+            {
+                "role": "user",
+                "content": (
+                    f"USER QUESTION:\n{question}\n\n"
+                    f"ANSWER SO FAR:\n{partial_answer}"
+                ),
+            },
+        ]
+
+        response = await self.llm.generate(
+            messages=prompt_messages,
+            model=self.config.summary_model,
+            max_tokens=800,
+        )
+        summary = getattr(response, "content", None)
+        if isinstance(summary, str) and summary.strip():
+            return summary.strip()
+
+        return ""
 
     @staticmethod
     def _format_messages(messages: list[dict]) -> str:
@@ -126,17 +135,4 @@ class ConversationSummarizer:
 
         return "\n\n".join(formatted)
 
-    @staticmethod
-    def _fallback_summary(
-        messages: list[dict],
-        existing_summary: str | None = None,
-    ) -> str:
 
-        new_content = ConversationSummarizer._format_messages(
-            messages
-        )
-
-        if existing_summary:
-            return f"{existing_summary}\n\n{new_content}"
-
-        return new_content
