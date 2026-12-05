@@ -241,54 +241,220 @@ async def _keyword_search_chunks(
     query: str,
     limit: int,
 ) -> list[tuple]:
-    """Full-text + trigram search on chunks for a specific file."""
-    # Full-text search on search_vector
-    search_query = func.websearch_to_tsquery("english", query)
-    rank = func.ts_rank(RepoChunk.search_vector, search_query).label("rank")
+    """
+    Keyword retrieval for a specific repository file.
 
-    ft_stmt = (
+    Matching strategies:
+        1. Exact symbol-name matching
+        2. Normalized symbol-name matching
+        3. Exact identifier occurrence in code
+        4. Trigram similarity
+        5. PostgreSQL full-text search
+
+    Returns:
+        [(chunk, score, match_type), ...]
+    """
+
+    cleaned_query = _clean_search_query(query)
+    symbol = _extract_symbol_name(cleaned_query)
+
+    if not symbol:
+        return []
+
+    base_filters = [
+        RepoChunk.repo_id == repo_id,
+        RepoChunk.branch == branch,
+        RepoChunk.path == path,
+    ]
+
+    candidates = {}
+
+    # --------------------------------------------------------
+    # Helper: add candidate without duplication
+    # --------------------------------------------------------
+
+    def add_candidate(chunk, score: float, match_type: str):
+
+        key = (
+            chunk.repo_id,
+            chunk.branch,
+            chunk.path,
+            chunk.chunk_index,
+        )
+
+        if key not in candidates:
+            candidates[key] = {
+                "chunk": chunk,
+                "score": score,
+                "match_types": set(),
+            }
+
+        candidate = candidates[key]
+
+        candidate["score"] = max(
+            candidate["score"],
+            score,
+        )
+
+        candidate["match_types"].add(match_type)
+
+    # --------------------------------------------------------
+    # 1. Exact and normalized symbol-name matching
+    # --------------------------------------------------------
+
+    normalized_query = _normalize_symbol_name(symbol)
+
+    normalized_name = func.regexp_replace(
+        func.lower(RepoChunk.name),
+        r"[^a-z0-9]",
+        "",
+        "g",
+    )
+
+    exact_stmt = (
+        select(RepoChunk)
+        .where(
+            *base_filters,
+            RepoChunk.name.is_not(None),
+            or_(
+                func.lower(RepoChunk.name).in_({
+                    cleaned_query.lower(),
+                    symbol.lower(),
+                }),
+                normalized_name == normalized_query,
+            ),
+        )
+        .limit(limit)
+    )
+
+    exact_result = await db.execute(exact_stmt)
+
+    for chunk in exact_result.scalars().all():
+
+        add_candidate(
+            chunk,
+            score=100.0,
+            match_type="exact_symbol_name",
+        )
+
+    # --------------------------------------------------------
+    # 2. Exact identifier occurrence in code content
+    # --------------------------------------------------------
+
+    identifier_pattern = (
+        rf"(^|[^A-Za-z0-9_])"
+        rf"{re.escape(symbol)}"
+        rf"($|[^A-Za-z0-9_])"
+    )
+
+    content_stmt = (
+        select(RepoChunk)
+        .where(
+            *base_filters,
+            RepoChunk.content.is_not(None),
+            RepoChunk.content.op("~*")(identifier_pattern),
+        )
+        .limit(limit)
+    )
+
+    content_result = await db.execute(content_stmt)
+
+    for chunk in content_result.scalars().all():
+
+        add_candidate(
+            chunk,
+            score=80.0,
+            match_type="identifier_content",
+        )
+
+    # --------------------------------------------------------
+    # 3. Trigram similarity on chunk names
+    # --------------------------------------------------------
+
+    similarity = func.similarity(
+        RepoChunk.name,
+        symbol,
+    ).label("similarity")
+
+    trigram_stmt = (
+        select(RepoChunk, similarity)
+        .where(
+            *base_filters,
+            RepoChunk.name.is_not(None),
+            RepoChunk.name.op("%")(symbol),
+        )
+        .order_by(similarity.desc())
+        .limit(limit)
+    )
+
+    trigram_result = await db.execute(trigram_stmt)
+
+    for chunk, similarity_score in trigram_result.all():
+
+        similarity_score = float(similarity_score)
+
+        add_candidate(
+            chunk,
+            score=50.0 + similarity_score,
+            match_type="trigram_symbol_name",
+        )
+
+    # --------------------------------------------------------
+    # 4. PostgreSQL full-text search
+    # --------------------------------------------------------
+
+    search_query = func.websearch_to_tsquery(
+        "english",
+        symbol,
+    )
+
+    rank = func.ts_rank(
+        RepoChunk.search_vector,
+        search_query,
+    ).label("rank")
+
+    full_text_stmt = (
         select(RepoChunk, rank)
         .where(
-            RepoChunk.repo_id == repo_id,
-            RepoChunk.branch == branch,
-            RepoChunk.path == path,
+            *base_filters,
+            RepoChunk.search_vector.is_not(None),
             RepoChunk.search_vector.op("@@")(search_query),
         )
         .order_by(rank.desc())
         .limit(limit)
     )
 
-    # Trigram search on chunk.name (symbol names)
-    similarity = func.similarity(RepoChunk.name, query).label("sim")
-    trigram_stmt = (
-        select(RepoChunk, similarity)
-        .where(
-            RepoChunk.repo_id == repo_id,
-            RepoChunk.branch == branch,
-            RepoChunk.path == path,
-            RepoChunk.name.is_not(None),
-            RepoChunk.name.op("%")(query),
+    full_text_result = await db.execute(full_text_stmt)
+
+    for chunk, rank_score in full_text_result.all():
+
+        rank_score = float(rank_score)
+
+        add_candidate(
+            chunk,
+            score=10.0 + min(rank_score, 1.0),
+            match_type="full_text",
         )
-        .order_by(similarity.desc())
-        .limit(limit)
+
+    # --------------------------------------------------------
+    # 5. Deduplicate and rank
+    # --------------------------------------------------------
+
+    ranked = sorted(
+        candidates.values(),
+        key=lambda item: item["score"],
+        reverse=True,
     )
 
-    ft_results = await db.execute(ft_stmt)
-    trigram_results = await db.execute(trigram_stmt)
+    return [
+        (
+            item["chunk"],
+            item["score"],
+            "|".join(sorted(item["match_types"])),
+        )
+        for item in ranked[:limit]
+    ]
 
-    combined = []
-    for chunk, score in ft_results.all():
-        combined.append((chunk, float(score)))
-    for chunk, score in trigram_results.all():
-        combined.append((chunk, float(score)))
-
-    # Deduplicate by chunk_index, keep highest score
-    seen = {}
-    for chunk, score in combined:
-        if chunk.chunk_index not in seen or score > seen[chunk.chunk_index][1]:
-            seen[chunk.chunk_index] = (chunk, score)
-
-    return list(seen.values())
 
 
 async def _semantic_search_chunks(
@@ -298,29 +464,58 @@ async def _semantic_search_chunks(
     path: str,
     query: str,
     limit: int,
+    min_similarity: float = MIN_SEMANTIC_SIMILARITY,
 ) -> list[tuple]:
-    """Vector similarity search on chunks for a specific file."""
+    """
+    Semantic retrieval using vector cosine similarity.
+
+    Returns:
+        [(chunk, similarity, "semantic"), ...]
+    """
+
+    # 1. Generate query embedding.
     query_embedding = await embed_search_query(query)
 
-    distance = RepoChunk.embedding.cosine_distance(query_embedding).label("distance")
+    # 2. Calculate cosine distance.
+    distance_expr = RepoChunk.embedding.cosine_distance(
+        query_embedding
+    )
 
+    # 3. Retrieve relevant chunks.
     stmt = (
-        select(RepoChunk, distance)
+        select(
+            RepoChunk,
+            distance_expr.label("distance"),
+        )
         .where(
             RepoChunk.repo_id == repo_id,
             RepoChunk.branch == branch,
             RepoChunk.path == path,
             RepoChunk.embedding.is_not(None),
+            distance_expr <= (1.0 - min_similarity),
         )
-        .order_by(distance.asc())
+        .order_by(distance_expr.asc())
         .limit(limit)
     )
 
     result = await db.execute(stmt)
-    return [
-        (chunk, float(1 - distance_value))
-        for chunk, distance_value in result.all()
-    ]
+
+    # 4. Convert distance to similarity.
+    candidates = []
+
+    for chunk, distance_value in result.all():
+
+        similarity = 1.0 - float(distance_value)
+
+        candidates.append(
+            (
+                chunk,
+                similarity,
+                "semantic",
+            )
+        )
+
+    return candidates
 
 
 async def _fallback_search_file_content(
@@ -329,50 +524,97 @@ async def _fallback_search_file_content(
     branch: str,
     path: str,
     query: str,
-    mode: str,
+    search_type: str,
     limit: int,
     context_lines: int,
 ) -> dict:
-    """Fallback when file not yet indexed: fetch content and search in-memory."""
+    """
+    Fallback when a file has no indexed chunks.
+
+    Keyword search:
+        Searches literal identifiers in fetched source.
+
+    Semantic search:
+        Requires indexed embeddings.
+    """
+
     owner_name = await _get_repo_owner_name(db, repo_id)
+
     if not owner_name:
         return {"error": "Repository not found"}
 
     owner, repo = owner_name
-    content = await _fetch_file_from_github(owner, repo, branch, path)
+
+    content = await _fetch_file_from_github(
+        owner,
+        repo,
+        branch,
+        path,
+    )
 
     if content is None:
         return {"error": f"File not found: {path}"}
 
     lines = content.splitlines(keepends=True)
-    total_lines = len(lines)
-    query_lower = query.lower()
+
+    # Semantic retrieval cannot work without indexed embeddings.
+    if search_type == "semantic":
+
+        return {
+            "path": path,
+            "query": query,
+            "search_type": "semantic",
+            "error": (
+                "Semantic search is unavailable because this file "
+                "has no indexed chunks or embeddings. "
+                "Index the file and try again."
+            ),
+        }
+
+    # Keyword fallback.
+    symbol = _extract_symbol_name(query)
+
+    pattern = re.compile(
+        rf"(?<![A-Za-z0-9_]){re.escape(symbol)}(?![A-Za-z0-9_])",
+        re.IGNORECASE,
+    )
 
     matches = []
-    for i, line in enumerate(lines):
-        if query_lower in line.lower():
-            adj_start, adj_end, context = _add_context_lines(lines, i + 1, i + 1, context_lines)
-            matches.append({
-                "chunk_index": len(matches),
-                "name": None,
-                "start_line": adj_start,
-                "end_line": adj_end,
-                "content": context,
-                "score": 1.0,
-                "match_type": "keyword",
-            })
-            if len(matches) >= limit:
-                break
+
+    for line_index, line in enumerate(lines):
+
+        if not pattern.search(line):
+            continue
+
+        start, end, context = _add_context_lines(
+            lines,
+            line_index + 1,
+            line_index + 1,
+            context_lines,
+        )
+
+        matches.append({
+            "chunk_index": len(matches),
+            "name": None,
+            "start_line": start,
+            "end_line": end,
+            "content": context,
+            "score": 1.0,
+            "match_type": "keyword_fallback",
+        })
+
+        if len(matches) >= limit:
+            break
 
     return {
         "path": path,
+        "query": query,
+        "search_type": "keyword",
         "total_chunks": 0,
-        "total_lines": total_lines,
-        "mode_used": "keyword_fallback",
+        "total_lines": len(lines),
         "results": matches,
+        "fallback": True,
     }
-
-
 # ============================================================
 # File Read Helpers
 # ============================================================

@@ -5,7 +5,7 @@ from typing import AsyncGenerator
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
-
+from utils.formatter import format_tool_result
 from services.llm.gateway import LLMGateway
 from tools.definitions import AVAILABLE_TOOLS
 from tools.repository_tools import (
@@ -49,12 +49,13 @@ async def _call_tool(
             if path is not None and not isinstance(path, str):
                 raise ValueError("`path` must be a string")
 
-            result = await get_repository_structure(
+            res = await get_repository_structure(
                 db=db,
                 repo_id=repo_id,
                 branch=branch,
                 path=path,
             )
+            result = format_tool_result(res)
             
 
         elif name == "search_repository":
@@ -73,13 +74,8 @@ async def _call_tool(
                 query=query.strip(),
             )
 
-            formatted = "\n\n".join(
-                f"[{i}] {item['path']} :: {item['name']} "
-                f"(lines {item['start_line']}-{item['end_line']}) | score: {item['score']:.4f}\n"
-                f"```\n{item['content'].rstrip()}\n```"
-                for i, item in enumerate(search, start=1)
-            )
-            result = formatted
+          
+            result = format_tool_result(search)
 
 
             logger.info("Tool response (%d results)", len(result))
@@ -95,12 +91,13 @@ async def _call_tool(
             if set(args) != {"query"}:
                 raise ValueError("Unexpected tool arguments")
 
-            result = await search_file_paths(
+            res = await search_file_paths(
                 db=db,
                 repo_id=repo_id,
                 branch=branch,
                 query=query,
             )
+            result=format_tool_result(res)
 
         elif name == "search_file_content":
             path = args.get("path")
@@ -128,7 +125,7 @@ async def _call_tool(
             if not isinstance(context_lines, int) or context_lines < 0 or context_lines > 20:
                 raise ValueError("context_lines must be an integer between 0 and 20")
 
-            result = await search_file_content(
+            res = await search_file_content(
                 db=db,
                 repo_id=repo_id,
                 branch=branch,
@@ -138,6 +135,7 @@ async def _call_tool(
                 limit=limit,
                 context_lines=context_lines,
             )
+            result = format_tool_result(res)
 
         elif name == "read_file":
             path = args.get("path")
@@ -158,7 +156,7 @@ async def _call_tool(
             if not isinstance(limit_lines, int) or limit_lines < 1 or limit_lines > 2000:
                 raise ValueError("limit_lines must be an integer between 1 and 2000")
 
-            result = await read_file(
+            res = await read_file(
                 db=db,
                 repo_id=repo_id,
                 branch=branch,
@@ -166,6 +164,7 @@ async def _call_tool(
                 offset_lines=offset_lines,
                 limit_lines=limit_lines,
             )
+            result = format_tool_result(res)
 
         elif name == "read_file_range":
             path = args.get("path")
@@ -184,7 +183,7 @@ async def _call_tool(
             if unexpected:
                 raise ValueError(f"Unexpected tool arguments: {', '.join(sorted(unexpected))}")
 
-            result = await read_file_range(
+            res = await read_file_range(
                 db=db,
                 repo_id=repo_id,
                 branch=branch,
@@ -192,6 +191,7 @@ async def _call_tool(
                 start_line=start_line,
                 end_line=end_line,
             )
+            result = format_tool_result(res)
 
         elif name == "read_multiple_files":
             paths = args.get("paths")
@@ -240,7 +240,7 @@ async def _call_tool(
             if not isinstance(limit, int) or limit < 1 or limit > 50:
                 raise ValueError("limit must be an integer between 1 and 50")
 
-            result = await read_multiple_files(
+            res = await read_multiple_files(
                 db=db,
                 repo_id=repo_id,
                 branch=branch,
@@ -254,12 +254,15 @@ async def _call_tool(
                 context_lines=context_lines,
                 limit=limit,
             )
+            result = format_tool_result(res)
 
         else:
             return json.dumps({"error": f"Unknown tool: {name}"})
 
         logger.info("Tool response: %s", result)
-        return json.dumps(result, default=str)
+        # return json.dumps(result, default=str)
+        return result
+
 
     except (json.JSONDecodeError, ValueError) as exc:
         return json.dumps({"error": str(exc)})

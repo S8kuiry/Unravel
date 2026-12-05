@@ -21,6 +21,7 @@ from .tool_helper import (
     _build_read_response,
     DEFAULT_READ_LIMIT,
     MAX_READ_LINES,
+    _identify_search_type
 )
 
 NOT_INDEXED_ERROR = (
@@ -173,114 +174,167 @@ async def search_file_paths(
     return {"error": NOT_INDEXED_ERROR}
 
 
+
 async def search_file_content(
     db: AsyncSession,
     repo_id: UUID,
     branch: str,
     path: str,
     query: str,
-    mode: str = "hybrid",
     limit: int = 10,
     context_lines: int = DEFAULT_CONTEXT_LINES,
 ) -> dict:
     """
-    Hybrid search within a single file using indexed chunks.
+    Search inside a specific repository file.
 
-    Combines:
-    - Keyword search (tsvector full-text + trigram on symbol names)
-    - Semantic search (vector similarity on chunk embeddings)
+    Automatically selects one retrieval strategy:
 
-    Results fused with RRF and returned with line numbers and context.
+        keyword:
+            Identifier and lexical search.
+
+        semantic:
+            Embedding-based similarity search.
+
+    Returns the original indexed chunk content directly.
+
+    No hybrid search, RRF fusion, or additional full-file retrieval.
     """
+
+    # --------------------------------------------------------
+    # STEP 1: Validate query and parameters
+    # --------------------------------------------------------
+
     query = query.strip()
+
     if not query:
         return {"error": "Query cannot be empty"}
 
-    # 1. Get all chunks for this file on this branch
-    chunks_result = await db.execute(
-        select(RepoChunk).where(
+    limit = max(
+        1,
+        min(limit, MAX_FILE_SEARCH_RESULTS),
+    )
+
+    # --------------------------------------------------------
+    # STEP 2: Identify search strategy
+    # --------------------------------------------------------
+
+    search_type = _identify_search_type(query)
+
+    # --------------------------------------------------------
+    # STEP 3: Count indexed chunks for this file
+    # --------------------------------------------------------
+
+    count_stmt = (
+        select(func.count())
+        .select_from(RepoChunk)
+        .where(
             RepoChunk.repo_id == repo_id,
             RepoChunk.branch == branch,
             RepoChunk.path == path,
-        ).order_by(RepoChunk.chunk_index)
+        )
     )
-    chunks = chunks_result.scalars().all()
 
-    if not chunks:
-        # File not indexed yet - fallback to on-the-fly search
+    count_result = await db.execute(count_stmt)
+    total_chunks = count_result.scalar_one()
+
+    # --------------------------------------------------------
+    # STEP 4: Handle files without indexed chunks
+    # --------------------------------------------------------
+
+    if total_chunks == 0:
+
         return await _fallback_search_file_content(
-            db, repo_id, branch, path, query, mode, limit, context_lines
+            db=db,
+            repo_id=repo_id,
+            branch=branch,
+            path=path,
+            query=query,
+            search_type=search_type,
+            limit=limit,
+            context_lines=context_lines,
         )
 
-    total_chunks = len(chunks)
-    fetch_limit = min(limit * 3, total_chunks)
+    # Retrieve additional candidates before selecting final results.
+    fetch_limit = min(
+        limit * 3,
+        total_chunks,
+    )
 
-    # 2. Keyword search (full-text + trigram on chunks for this file)
-    keyword_results = await _keyword_search_chunks(db, repo_id, branch, path, query, fetch_limit)
+    # --------------------------------------------------------
+    # STEP 5: Execute selected retrieval strategy
+    # --------------------------------------------------------
 
-    # 3. Semantic search (vector on chunks for this file)
-    semantic_results = await _semantic_search_chunks(db, repo_id, branch, path, query, fetch_limit)
+    if search_type == "keyword":
 
-    # 4. RRF Fusion
-    fused = {}
+        candidates = await _keyword_search_chunks(
+            db=db,
+            repo_id=repo_id,
+            branch=branch,
+            path=path,
+            query=query,
+            limit=fetch_limit,
+        )
 
-    def add_results(results, source_type):
-        for rank, (chunk, score) in enumerate(results, 1):
-            key = (chunk.repo_id, chunk.branch, chunk.path, chunk.chunk_index)
-            if key not in fused:
-                fused[key] = {"chunk": chunk, "score": 0.0, "sources": []}
-            fused[key]["score"] += 1 / (RRF_K + rank)
-            fused[key]["sources"].append(source_type)
+    else:
 
-    add_results(keyword_results, "keyword")
-    add_results(semantic_results, "semantic")
+        candidates = await _semantic_search_chunks(
+            db=db,
+            repo_id=repo_id,
+            branch=branch,
+            path=path,
+            query=query,
+            limit=fetch_limit,
+        )
 
-    # Sort by fused score
-    ranked = sorted(fused.values(), key=lambda x: x["score"], reverse=True)
-    top_results = ranked[:limit]
+    # --------------------------------------------------------
+    # STEP 6: Select top-ranked candidates
+    # --------------------------------------------------------
 
-    # 5. Get full file content for context
-    full_content = None
-    for item in top_results:
-        chunk = item["chunk"]
-        if full_content is None:
-            full_content = await _get_repo_blob_content(db, repo_id, branch, path)
-            if full_content is None:
-                owner_name = await _get_repo_owner_name(db, repo_id)
-                if owner_name:
-                    owner, repo = owner_name
-                    full_content = await _fetch_file_from_github(owner, repo, branch, path)
+    top_results = candidates[:limit]
 
-    if full_content is None:
-        full_content = ""
+    if not top_results:
 
-    lines = full_content.splitlines(keepends=True)
-    total_lines = len(lines)
+        return {
+            "path": path,
+            "query": query,
+            "search_type": search_type,
+            "total_chunks": total_chunks,
+            "total_lines": None,
+            "results": [],
+            "message": "No matching chunks were found.",
+        }
 
-    # 6. Build results with context
+    # --------------------------------------------------------
+    # STEP 7: Build results directly from indexed chunks
+    # --------------------------------------------------------
+
     results = []
-    for item in top_results:
-        chunk = item["chunk"]
-        adj_start, adj_end, content_with_context = _add_context_lines(
-            lines, chunk.start_line, chunk.end_line, context_lines
-        )
+
+    for chunk, score, match_type in top_results:
+
         results.append({
             "chunk_index": chunk.chunk_index,
             "name": chunk.name,
-            "start_line": adj_start,
-            "end_line": adj_end,
-            "content": content_with_context,
-            "score": round(item["score"], 4),
-            "match_type": "|".join(item["sources"]),
+            "start_line": chunk.start_line,
+            "end_line": chunk.end_line,
+            "content": chunk.content or "",
+            "score": round(float(score), 4),
+            "match_type": match_type,
         })
+
+    # --------------------------------------------------------
+    # STEP 8: Return final response
+    # --------------------------------------------------------
 
     return {
         "path": path,
+        "query": query,
+        "search_type": search_type,
         "total_chunks": total_chunks,
-        "total_lines": total_lines,
-        "mode_used": mode,
+        "total_lines": None,
         "results": results,
     }
+
 
 
 # ============================================================
@@ -408,7 +462,6 @@ async def read_multiple_files(
                 result = await search_file_content(
                     db, repo_id, branch, path,
                     query=query.strip(),
-                    mode="hybrid",
                     limit=limit,
                     context_lines=context_lines,
                 )

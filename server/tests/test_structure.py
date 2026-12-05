@@ -8,14 +8,15 @@ from uuid import UUID
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from models.conversation import Conversation
 from models.github import RepoBlob, RepoFile, RepoChunk
-
+from  utils.formatter import format_tool_result
 from db.database import AsyncSessionLocal
 from tools.repository_tools import( 
 get_repository_structure, search_repository,
 search_file_paths,
 read_multiple_files,
 read_file_range,
-search_file_content
+search_file_content,
+read_file
 
 )
 
@@ -122,24 +123,23 @@ async def main():
         # print(json.dumps(path_res, indent=2))
 
           # 4. Test search_file_content
-        content_search_res = await search_file_content(
-            db=db,
-            repo_id=repo_id,
-            branch="main",
-            path="server/tools/repository_tools.py",
-            query="get_repository_structure",
-            mode="hybrid",
-            limit=5,
-            context_lines=5,
-        )
-        show_file_search_result(content_search_res)
+        # content_search_res = await search_file_content(
+        #     db=db,
+        #     repo_id=repo_id,
+        #     branch="main",
+        #     path="server/tools/repository_tools.py",
+        #     query="get_repository_structure",
+        #     limit=5,
+        #     context_lines=5,
+        # )
+        # show_file_search_result(content_search_res)
 
         # 5. Test read_file
         # read_res = await read_file(
         #     db=db,
         #     repo_id=repo_id,
         #     branch="main",
-        #     path=file_path,
+        #     path="server/tools/repository_tools.py",
         #     offset_lines=0,
         #     limit_lines=30,
         # )
@@ -150,9 +150,9 @@ async def main():
         #     db=db,
         #     repo_id=repo_id,
         #     branch="main",
-        #     path=file_path,
+        #     path="server/tools/repository_tools.py",
         #     start_line=1,
-        #     end_line=20,
+        #     end_line=100,
         # )
         # print("Read File Range", range_res)
 
@@ -161,7 +161,7 @@ async def main():
         #     db=db,
         #     repo_id=repo_id,
         #     branch="main",
-        #     paths=[file_path],
+        #     paths=["server/tools/repository_tools.py","server/tools/tool_helper.py","server/tools/definitions.py"],
         #     mode="read",
         #     offset_lines=0,
         #     limit_lines=20,
@@ -173,25 +173,25 @@ async def main():
         #     db=db,
         #     repo_id=repo_id,
         #     branch="main",
-        #     paths=[file_path],
+        #      paths=["server/tools/repository_tools.py","server/tools/tool_helper.py","server/tools/definitions.py"],
         #     mode="read_range",
         #     start_line=1,
         #     end_line=20,
         # )
-        # print("Read Multiple Files - Range Mode", multiple_range_res)
+        # show_result("Read Multiple Files - Range Mode", multiple_range_res)
 
         # 9. Test read_multiple_files - SEARCH mode
-        # multiple_search_res = await read_multiple_files(
-        #     db=db,
-        #     repo_id=repo_id,
-        #     branch="main",
-        #     paths=[file_path],
-        #     mode="search",
-        #     query="get_repository_structure",
-        #     context_lines=5,
-        #     limit=5,
-        # )
-        # print("Read Multiple Files - Search Mode", multiple_search_res)
+        multiple_search_res = await read_multiple_files(
+            db=db,
+            repo_id=repo_id,
+            branch="main",
+           paths=["server/tools/repository_tools.py","server/tools/tool_helper.py","server/tools/definitions.py"],
+            mode="search",
+            query="availavil tools",
+            context_lines=5,
+            limit=5,
+        )
+        print(format_tool_result(multiple_search_res))
 
 
 
