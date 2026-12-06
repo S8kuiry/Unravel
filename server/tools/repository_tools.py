@@ -12,7 +12,6 @@ from .tool_helper import (
     _get_repo_blob_content,
     _fetch_file_from_github,
     _add_context_lines,
-    RRF_K,
     _keyword_search_chunks,
     _semantic_search_chunks,
     _fallback_search_file_content,
@@ -335,6 +334,122 @@ async def search_file_content(
         "results": results,
     }
 
+
+
+async def find_references(
+    db: AsyncSession,
+    repo_id: UUID,
+    branch: str,
+    symbol: str,
+    path: str | None = None,
+    limit: int = 30,
+) -> list[dict]:
+    """
+    Find where a symbol is used across the repository (call sites, imports, references).
+    Uses global hybrid search for the symbol; returns matches with line context.
+    """
+    symbol = symbol.strip()
+
+    if not symbol:
+        return [{"error": "Symbol cannot be empty"}]
+
+    limit = max(1, min(limit, 100))
+
+    # Global hybrid search for the symbol across the repository.
+    results = await hybrid_search(
+        db=db,
+        repo_id=repo_id,
+        branch=branch,
+        query=symbol,
+        limit=limit * 2,
+    )
+
+    references = []
+    seen = set()
+
+    for item in results:
+
+        chunk = item["chunk"]
+
+        # Restrict to a single file when path is provided.
+        if path and chunk.path != path.strip():
+            continue
+
+        key = (
+            chunk.repo_id,
+            chunk.branch,
+            chunk.path,
+            chunk.chunk_index,
+        )
+
+        if key in seen:
+            continue
+
+        seen.add(key)
+
+        is_definition = (
+            chunk.name is not None and chunk.name.strip() == symbol
+        )
+
+        # Fetch full file content for a context snippet around the match.
+        full_content = await _get_repo_blob_content(
+            db,
+            repo_id,
+            branch,
+            chunk.path,
+        )
+
+        if full_content is None:
+
+            owner_name = await _get_repo_owner_name(db, repo_id)
+
+            if owner_name:
+
+                owner, repo = owner_name
+
+                full_content = await _fetch_file_from_github(
+                    owner,
+                    repo,
+                    branch,
+                    chunk.path,
+                )
+
+        if full_content:
+
+            lines = full_content.splitlines(keepends=True)
+
+            start, end, context = _add_context_lines(
+                lines,
+                chunk.start_line,
+                chunk.end_line,
+                context_lines=5,
+            )
+
+            content = context
+
+        else:
+
+            start = chunk.start_line
+
+            end = chunk.end_line
+
+            content = chunk.content or ""
+
+        references.append(
+            {
+                "path": chunk.path,
+                "start_line": start,
+                "end_line": end,
+                "content": content,
+                "score": round(float(item["score"]), 4),
+                "is_definition": is_definition,
+            }
+        )
+
+        if len(references) >= limit:
+            break
+
+    return references
 
 
 # ============================================================

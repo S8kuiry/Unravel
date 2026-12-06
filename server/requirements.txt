@@ -26,3 +26,11 @@ inngest>=0.4.0
 google-genai>=0.1.0
 groq>=0.4.0
 tiktoken>=0.7.0
+
+# --- LangGraph ---
+langgraph==1.2.25
+langchain-core>=1.4.7,<2
+
+# --- LangGraph PostgreSQL persistence ---
+langgraph-checkpoint-postgres==3.2.1
+psycopg[binary]>=3.2,<4

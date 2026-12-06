@@ -81,12 +81,12 @@ inngest.fast_api.serve(
 def health():
     return {"status":"Unravel Backend System Online "}
 
-@app.get("/logs", response_class=PlainTextResponse)
-def view_logs(lines: int = 100):
-    log_file = Path("app.log")
-    if not log_file.exists():
-        return "No logs yet."
-    return "\n".join(log_file.read_text().splitlines()[-lines:])
+# @app.get("/logs", response_class=PlainTextResponse)
+# def view_logs(lines: int = 100):
+#     log_file = Path("app.log")
+#     if not log_file.exists():
+#         return "No logs yet."
+#     return "\n".join(log_file.read_text().splitlines()[-lines:])
 
 
 

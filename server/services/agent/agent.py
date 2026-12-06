@@ -16,6 +16,7 @@ from tools.repository_tools import (
     read_file,
     read_file_range,
     read_multiple_files,
+    find_references,
 )
 from prompts.agent_prompts import AGENT_SYSTEM_PROMPT
 
@@ -252,6 +253,37 @@ async def _call_tool(
                 start_line=args.get("start_line"),
                 end_line=args.get("end_line"),
                 context_lines=context_lines,
+                limit=limit,
+            )
+            result = format_tool_result(res)
+
+        elif name == "find_references":
+            symbol = args.get("symbol")
+
+            if not isinstance(symbol, str) or not symbol.strip():
+                raise ValueError("A non-empty symbol is required")
+
+            allowed_args = {"symbol", "path", "limit"}
+            unexpected = set(args) - allowed_args
+            if unexpected:
+                raise ValueError(
+                    f"Unexpected tool arguments: {', '.join(sorted(unexpected))}"
+                )
+
+            path = args.get("path")
+            if path is not None and not isinstance(path, str):
+                raise ValueError("`path` must be a string")
+
+            limit = args.get("limit", 30)
+            if not isinstance(limit, int) or limit < 1 or limit > 100:
+                raise ValueError("limit must be an integer between 1 and 100")
+
+            res = await find_references(
+                db=db,
+                repo_id=repo_id,
+                branch=branch,
+                symbol=symbol.strip(),
+                path=path.strip() if path else None,
                 limit=limit,
             )
             result = format_tool_result(res)

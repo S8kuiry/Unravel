@@ -27,10 +27,10 @@ class ContextConfig(BaseModel):
         """Load context settings from environment variables."""
         return cls(
             max_input_tokens=int(
-                os.getenv("CONTEXT_MAX_INPUT_TOKENS", "8000")
+                os.getenv("CONTEXT_INPUT_BUDGET", "6000")
             ),
             summary_window_exchanges=int(
-                os.getenv("CONTEXT_SUMMARY_WINDOW_EXCHANGES", "7")
+                os.getenv("CONTEXT_RECENT_LIMIT", "6")
             ),
             summary_model=os.getenv(
                 "CONTEXT_SUMMARY_MODEL", "openai/gpt-oss-20b"

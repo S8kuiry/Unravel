@@ -5,10 +5,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import UUID
 from  services.embedding_service import embed_search_query
 import re
+import asyncio
 
 
 LARGE_REPO_WARNING_THRESHOLD = 2000
-RRF_K = 60
 # ============================================================
 # Search Configuration
 # ============================================================

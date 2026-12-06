@@ -242,5 +242,46 @@ AVAILABLE_TOOLS = [
                 "additionalProperties": False,
             },
         },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "find_references",
+            "description": (
+                "Find where a symbol is used across the repository "
+                "(call sites, imports, references). Uses global hybrid search "
+                "for the symbol and returns matches with line context. "
+                "Use for cross-file impact analysis and refactoring."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "symbol": {
+                        "type": "string",
+                        "description": (
+                            "Symbol name to find references for "
+                            "(e.g. 'validateToken')."
+                        ),
+                    },
+                    "path": {
+                        "type": "string",
+                        "description": (
+                            "Optional file path to restrict the search "
+                            "to a single file."
+                        ),
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "description": (
+                            "Maximum number of references to return "
+                            "(default 30, max 100)."
+                        ),
+                        "default": 30,
+                    },
+                },
+                "required": ["symbol"],
+                "additionalProperties": False,
+            },
+        },
     }
 ]

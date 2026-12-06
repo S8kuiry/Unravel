@@ -1,0 +1,383 @@
+
+import logging
+from typing import Literal
+from uuid import UUID
+from sqlalchemy import select, func
+from langchain_core.messages import (
+    AIMessage,
+    HumanMessage,
+    RemoveMessage,
+)
+from langchain_core.utils.function_calling import convert_to_openai_tool
+from langgraph.runtime import Runtime
+from services.llm.gateway import LLMGateway
+from .state import AgentState, RuntimeContext
+from .llm_adapter import (
+    langchain_messages_to_groq,
+    groq_response_to_ai_message,
+)
+from .tools import REPOSITORY_TOOLS
+from models.github import RepoFile, RepoChunk
+from langgraph.runtime import Runtime
+
+
+logger = logging.getLogger(__name__)
+
+llm = LLMGateway()
+
+
+# ============================================================
+# Repository indexing status
+# ============================================================
+
+INDEX_STATUS_HINTS = {
+    "no_files": (
+        "No synced file records exist for the selected branch. "
+        "Use get_repository_structure and search_file_paths, "
+        "which support GitHub fallback. Do not assume the "
+        "repository is empty."
+    ),
+
+    "files_without_chunks": (
+        "The branch file tree exists, but no indexed code chunks "
+        "are available. Prefer file paths, repository structure, "
+        "and direct file-reading tools. search_file_content may "
+        "use its GitHub fallback."
+    ),
+
+    "chunks_without_embeddings": (
+        "Code chunks exist, but none have embeddings. "
+        "Vector-based semantic retrieval may be unavailable. "
+        "Prefer file-reading tools and identifier-focused "
+        "search_file_content queries. Treat empty semantic "
+        "search results as inconclusive."
+    ),
+
+    "partially_embedded": (
+        "The repository index is partially embedded. "
+        "Search results may be incomplete. Combine repository "
+        "search with file-path lookup and direct file reading."
+    ),
+
+    "embeddings_ready": "",
+}
+
+
+def _classify_index_status(
+    has_files: bool,
+    total_chunks: int,
+    embedded_chunks: int,
+) -> str:
+    """
+    Classify repository indexing readiness using
+    the actual stored file and chunk records.
+    """
+
+    if not has_files:
+        return "no_files"
+
+    if total_chunks == 0:
+        return "files_without_chunks"
+
+    if embedded_chunks == 0:
+        return "chunks_without_embeddings"
+
+    if embedded_chunks < total_chunks:
+        return "partially_embedded"
+
+    return "embeddings_ready"
+
+
+# ============================================================
+# Repository index-checking node
+# ============================================================
+
+async def check_index(
+    state: AgentState,
+    runtime: Runtime[RuntimeContext],
+) -> dict:
+    """
+    Check file-tree availability, chunk availability,
+    and embedding readiness for the selected repository branch.
+
+    Uses one database query with scalar subqueries.
+    """
+
+    repo_id = UUID(state["repo_id"])
+    branch = state["branch"]
+
+    # Check whether the selected branch has any synced files.
+    has_files_query = (
+        select(RepoFile.id)
+        .where(
+            RepoFile.repo_id == repo_id,
+            RepoFile.branch == branch,
+        )
+        .exists()
+    )
+
+    # Count all stored chunks for this branch.
+    total_chunks_query = (
+        select(func.count())
+        .select_from(RepoChunk)
+        .where(
+            RepoChunk.repo_id == repo_id,
+            RepoChunk.branch == branch,
+        )
+        .scalar_subquery()
+    )
+
+    # COUNT(column) excludes NULL values.
+    # Therefore, this counts only chunks with embeddings.
+    embedded_chunks_query = (
+        select(func.count(RepoChunk.embedding))
+        .select_from(RepoChunk)
+        .where(
+            RepoChunk.repo_id == repo_id,
+            RepoChunk.branch == branch,
+        )
+        .scalar_subquery()
+    )
+
+    statement = select(
+        has_files_query.label("has_files"),
+        total_chunks_query.label("total_chunks"),
+        embedded_chunks_query.label("embedded_chunks"),
+    )
+
+    async with runtime.context.session_factory() as db:
+
+        result = await db.execute(statement)
+        row = result.one()
+
+    has_files = bool(row.has_files)
+    total_chunks = row.total_chunks
+    embedded_chunks = row.embedded_chunks
+
+    # Determine indexing status.
+    index_status = _classify_index_status(
+        has_files=has_files,
+        total_chunks=total_chunks,
+        embedded_chunks=embedded_chunks,
+    )
+
+    index_hint = INDEX_STATUS_HINTS[index_status]
+
+    logger.info(
+        "Repository index status | repo_id=%s branch=%s "
+        "status=%s chunks=%d embedded=%d",
+        repo_id,
+        branch,
+        index_status,
+        total_chunks,
+        embedded_chunks,
+    )
+
+    return {
+        "is_indexed": total_chunks > 0,
+        "index_status": index_status,
+        "index_hint": index_hint,
+        "max_steps": runtime.context.max_steps,
+    }
+
+
+
+# ============================================================
+# 1. Convert LangGraph tools into Groq-compatible schemas
+# ============================================================
+
+GROQ_TOOL_SCHEMAS = [
+    convert_to_openai_tool(repository_tool)
+    for repository_tool in REPOSITORY_TOOLS
+]
+
+
+# ============================================================
+# 2. Model node
+# ============================================================
+
+async def call_model(state: AgentState) -> dict:
+    """
+    Send the current conversation to Groq and return
+    the assistant's response as an AIMessage.
+    """
+
+    groq_messages = langchain_messages_to_groq(
+        state["messages"]
+    )
+
+    response = await llm.generate(
+        messages=groq_messages,
+        tools=GROQ_TOOL_SCHEMAS,
+        tool_choice="auto",
+    )
+
+    ai_message = groq_response_to_ai_message(response)
+
+    logger.info(
+        "Model response received | tool_calls=%d",
+        len(ai_message.tool_calls),
+    )
+
+    return {
+        "messages": [ai_message]
+    }
+
+
+# ============================================================
+# 3. Conditional routing
+# ============================================================
+
+def route_after_model(
+    state: AgentState,
+) -> Literal["tools", "finalize", "synthesize"]:
+    """
+    Determine the next graph node using the latest AIMessage.
+    """
+
+    if not state["messages"]:
+        raise RuntimeError("Agent message history is empty")
+
+    last_message = state["messages"][-1]
+
+    if not isinstance(last_message, AIMessage):
+        raise RuntimeError(
+            "Expected the last message to be an AIMessage"
+        )
+
+    # No tool calls: the model has finished.
+    if not last_message.tool_calls:
+        return "finalize"
+
+    # Tool budget exhausted.
+    if state["tool_steps"] >= state["max_steps"]:
+        return "synthesize"
+
+    # Execute requested tools.
+    return "tools"
+
+# ============================================================
+# 4. Tool execution round counter
+# ============================================================
+
+def increment_tool_steps(state: AgentState) -> dict:
+    """
+    Increment once after a complete ToolNode execution.
+
+    Multiple tools executed together count as one round.
+    """
+
+    return {
+        "tool_steps": state["tool_steps"] + 1
+    }
+
+
+# ============================================================
+# 5. Synthesis node
+# ============================================================
+
+async def synthesize(state: AgentState) -> dict:
+    """
+    Generate a final answer without allowing further tool calls.
+    The latest assistant tool-call request is removed because
+    its tools were not executed.
+    """
+
+    if not state["messages"]:
+        raise RuntimeError("Cannot synthesize without messages")
+
+    last_message = state["messages"][-1]
+
+    if not isinstance(last_message, AIMessage):
+        raise RuntimeError(
+            "Expected an AIMessage before synthesis"
+        )
+
+    if not last_message.tool_calls:
+        raise RuntimeError(
+            "Synthesis was called without a pending tool request"
+        )
+
+    if not last_message.id:
+        raise RuntimeError(
+            "Cannot remove tool-call message without a message ID"
+        )
+
+    synthesis_instruction = HumanMessage(
+        content=(
+            "You have reached the maximum tool execution budget. "
+            "Do not request or execute any more tools. "
+            "Answer using the repository evidence already available "
+            "in the conversation. Clearly explain when evidence "
+            "is insufficient."
+        )
+    )
+
+    # Exclude the newest, unexecuted assistant tool request.
+    messages_for_model = [
+        *state["messages"][:-1],
+        synthesis_instruction,
+    ]
+
+    groq_messages = langchain_messages_to_groq(
+        messages_for_model
+    )
+
+    response = await llm.generate(
+        messages=groq_messages,
+        # No tools are supplied here.
+    )
+
+    final_message = groq_response_to_ai_message(response)
+
+    if final_message.tool_calls:
+        raise RuntimeError(
+            "Model requested tools during synthesis"
+        )
+
+    logger.info("Agent synthesis completed")
+
+    # Remove the unexecuted tool request from graph history
+    # and append the final answer.
+    return {
+        "messages": [
+            RemoveMessage(id=last_message.id),
+            final_message,
+        ]
+    }
+
+
+# ============================================================
+# 6. Final answer validation node
+# ============================================================
+
+def finalize(state: AgentState) -> dict:
+    """
+    Validate that the model produced a usable final answer.
+
+    The final answer remains in the messages list.
+    """
+
+    if not state["messages"]:
+        raise RuntimeError("Agent produced no messages")
+
+    last_message = state["messages"][-1]
+
+    if not isinstance(last_message, AIMessage):
+        raise RuntimeError(
+            "Final response is not an AIMessage"
+        )
+
+    if last_message.tool_calls:
+        raise RuntimeError(
+            "Agent attempted to finish with pending tool calls"
+        )
+
+    answer = last_message.content
+
+    if not isinstance(answer, str) or not answer.strip():
+        raise RuntimeError("Agent produced an empty answer")
+
+    logger.info("Agent produced final answer")
+
+    return {}
