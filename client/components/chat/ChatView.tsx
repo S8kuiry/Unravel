@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
     useMutation,
     useQuery,
@@ -23,6 +23,12 @@ import {
     getConversationById,
     sendConversationMessage,
 } from "@/api/conversation";
+
+import {
+    DEFAULT_CHAT_MODEL,
+    getStoredModel,
+    storeModel,
+} from "@/lib/models";
 
 import type {
     ConversationDetailResponse,
@@ -78,6 +84,17 @@ export default function ChatView({
     const [streamStatus, setStreamStatus] = useState<
       "thinking" | "executing_tool" | "generating_answer" | null
     >(null);
+    const [model, setModel] = useState<string>(DEFAULT_CHAT_MODEL);
+
+    // Load the per-conversation model choice whenever the conversation changes.
+    useEffect(() => {
+        setModel(getStoredModel(conversationId));
+    }, [conversationId]);
+
+    const handleModelChange = (modelId: string) => {
+        setModel(modelId);
+        storeModel(conversationId, modelId);
+    };
 
     // ======================================
     // FETCH CONVERSATION MESSAGES
@@ -113,13 +130,15 @@ export default function ChatView({
         mutationFn: async ({
             conversationId,
             content,
+            model,
         }: {
             conversationId: string;
             content: string;
+            model: string;
         }) => {
             const token = await getAuthToken();
             if (!token) throw new Error("Authentication required");
-            return generateConversationTitle(token, conversationId, { content });
+            return generateConversationTitle(token, conversationId, { content, model });
         },
 
         // Quietly patch both caches, no refetch
@@ -172,12 +191,13 @@ export default function ChatView({
                     title: makeTitle(content),
                 });
                 activeId = created.id;
+                storeModel(activeId, model);
                 queryClient.setQueryData<ConversationDetailResponse>(
                     ["conversation", activeId],
                     { ...created, messages: [] }
                 );
 
-                generateTitle.mutate({ conversationId: created.id, content });
+                generateTitle.mutate({ conversationId: created.id, content, model });
 
                 // Add the new conversation to the list cache
                 queryClient.setQueryData<ConversationListResponse>(
@@ -220,7 +240,7 @@ export default function ChatView({
             await sendConversationMessage(
                 token,
                 activeId,
-                { content, branch, role: "user" },
+                { content, branch, role: "user", model },
                 {
                     onStatus: (event) => {
                         setStreamStatus(event.status);
@@ -393,6 +413,8 @@ export default function ChatView({
                 onSend={handleSend}
                 isSending={isSending}
                 disabled={isLoading || (isError && Boolean(conversationId))}
+                model={model}
+                onModelChange={handleModelChange}
             />
 
         </div>

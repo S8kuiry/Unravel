@@ -108,10 +108,9 @@ async def search_repository(
     runtime: ToolRuntime[RuntimeContext, AgentState],
 ) -> str:
     """
-    Search the entire repository for relevant code, functions,
-    files and implementation details.
-
-    Use for broad questions when the relevant file is unknown.
+    Search the repository for relevant code, functions, files, and
+    implementation details. Use for broad questions when the relevant
+    file is unknown.
     """
 
     if not query or not query.strip():
@@ -135,9 +134,7 @@ async def get_repository_structure(
 ) -> str:
     """
     Inspect the repository folder structure and list files.
-
-    Optionally provide a directory path to inspect a
-    particular subdirectory.
+    Optionally provide a directory path to inspect.
     """
 
     if path is not None and not isinstance(path, str):
@@ -160,10 +157,8 @@ async def search_file_paths(
     runtime: ToolRuntime[RuntimeContext, AgentState],
 ) -> str:
     """
-    Find files by filename, extension or partial path.
-
-    Useful when looking for a particular file without
-    reading its contents.
+    Find files by filename, extension, or partial path.
+    Useful for locating a file without reading its contents.
     """
 
     if not query or not query.strip():
@@ -190,10 +185,7 @@ async def search_file_content(
 ) -> str:
     """
     Search within a specific repository file for code,
-    identifiers, symbols or patterns.
-
-    Automatically selects the appropriate keyword or
-    semantic retrieval strategy.
+    identifiers, symbols, or patterns using keyword and semantic search.
     """
 
     if not path or not path.strip():
@@ -228,9 +220,7 @@ async def read_file(
 ) -> str:
     """
     Read a repository file with pagination.
-
-    Use for reading small files or specific portions
-    of large files.
+    Use for small files or paging through large files.
     """
 
     if not path or not path.strip():
@@ -261,7 +251,6 @@ async def read_file_range(
 ) -> str:
     """
     Read an exact line range from a repository file.
-
     Use when precise line numbers are already known.
     """
 
@@ -299,11 +288,7 @@ async def read_multiple_files(
 ) -> str:
     """
     Read or search multiple repository files in one call.
-
-    Modes:
-    - read: Paginated reading.
-    - read_range: Read exact line ranges.
-    - search: Search each file for a query.
+    Modes: read (paginated), read_range (exact lines), search (per-file query).
     """
 
     if not isinstance(paths, list) or not paths:
@@ -363,9 +348,7 @@ async def find_references(
 ) -> str:
     """
     Find where a symbol is used across the repository.
-
-    Useful for finding function calls, imports and
-    cross-file references.
+    Useful for finding function calls, imports, and cross-file references.
     """
 
     if not symbol or not symbol.strip():

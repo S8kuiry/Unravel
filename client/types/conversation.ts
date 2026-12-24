@@ -9,6 +9,7 @@ export interface MessageCreateRequest {
   branch: string;
   role?: "user" | "agent";
   context?: Record<string, unknown>[] | null;
+  model?: string;
 }
 
 export interface MessageResponse {
@@ -42,6 +43,7 @@ export interface ConversationRenameRequest {
 
 export interface ConversationTitleRequest {
   content: string;
+  model?: string;
 }
 
 

@@ -255,6 +255,7 @@ async def _stream_agent_sse(
             branch=request.branch,
             conversation_id=conversation.id,
             user_message_id=user_message_id,
+            model=request.model,
         ):
             if event.get("type") == "agent_done":
                 final_answer = event.get("answer")

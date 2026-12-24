@@ -7,7 +7,7 @@ from typing import Any, AsyncGenerator
 from groq import AsyncGroq
 from dotenv import load_dotenv
 
-from services.llm.config import LLMConfig
+from services.llm.catalog import DEFAULT_TITLE_MODELS
 from prompts.agent_prompts import TITLE_SYSTEM_PROMPT,AGENT_SYSTEM_PROMPT
 
 load_dotenv()
@@ -16,19 +16,15 @@ load_dotenv()
 class GroqProvider:
     """Handles Groq API operations and API key rotation."""
 
-    def __init__(self, config: LLMConfig) -> None:
-        self.config = config
-
+    def __init__(self) -> None:
         # Provider-specific model selection.
         self.chat_model = os.getenv(
             "CHAT_MODEL",
             "openai/gpt-oss-120b",
         ).strip()
 
-        self.title_model = os.getenv(
-            "TITLE_MODEL",
-            "openai/gpt-oss-20b",
-        ).strip()
+        # Title model is fixed per provider (never user-selectable).
+        self.title_model = DEFAULT_TITLE_MODELS["groq"]
 
         # Provider-specific API settings.
         timeout = float(os.getenv("GROQ_TIMEOUT_SECONDS", "30"))

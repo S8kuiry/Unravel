@@ -11,6 +11,8 @@ from langchain_core.messages import (
 from langchain_core.utils.function_calling import convert_to_openai_tool
 from langgraph.runtime import Runtime
 from services.llm.gateway import LLMGateway
+from services.context.token_counter import TokenCounter
+from services.context.config import ContextConfig
 from .state import AgentState, RuntimeContext
 from .llm_adapter import (
     langchain_messages_to_groq,
@@ -23,7 +25,31 @@ from langgraph.runtime import Runtime
 
 logger = logging.getLogger(__name__)
 
-llm = LLMGateway()
+
+_context_config = ContextConfig.from_env()
+_token_counter = TokenCounter()
+
+
+def _bound_messages(
+    messages: list[dict],
+    tools: list[dict] | None,
+    budget: int,
+) -> list[dict]:
+    """
+    Keep the request under ``budget`` tokens by preserving system message(s)
+    and dropping the oldest non-system messages first.
+    """
+
+    if _token_counter.count_request(messages, tools) <= budget:
+        return messages
+
+    system = [m for m in messages if m.get("role") == "system"]
+    rest = [m for m in messages if m.get("role") != "system"]
+
+    while rest and _token_counter.count_request(system + rest, tools) > budget:
+        rest = rest[1:]
+
+    return system + rest
 
 
 # ============================================================
@@ -196,9 +222,12 @@ GROQ_TOOL_SCHEMAS = [
 # 2. Model node
 # ============================================================
 
-async def call_model(state: AgentState) -> dict:
+async def call_model(
+    state: AgentState,
+    runtime: Runtime[RuntimeContext],
+) -> dict:
     """
-    Send the current conversation to Groq and return
+    Send the current conversation to the selected model and return
     the assistant's response as an AIMessage.
     """
 
@@ -206,8 +235,19 @@ async def call_model(state: AgentState) -> dict:
         state["messages"]
     )
 
-    response = await llm.generate(
+    # Bound the request so the token count stays under the Groq TPM limit.
+    groq_messages = _bound_messages(
+        groq_messages,
+        GROQ_TOOL_SCHEMAS,
+        _context_config.max_input_tokens,
+    )
+
+    model = runtime.context.model
+    gateway = LLMGateway.for_model(model)
+
+    response = await gateway.generate(
         messages=groq_messages,
+        model=model,
         tools=GROQ_TOOL_SCHEMAS,
         tool_choice="auto",
     )
@@ -215,7 +255,8 @@ async def call_model(state: AgentState) -> dict:
     ai_message = groq_response_to_ai_message(response)
 
     logger.info(
-        "Model response received | tool_calls=%d",
+        "Model response received | model=%s tool_calls=%d",
+        model,
         len(ai_message.tool_calls),
     )
 
@@ -276,7 +317,10 @@ def increment_tool_steps(state: AgentState) -> dict:
 # 5. Synthesis node
 # ============================================================
 
-async def synthesize(state: AgentState) -> dict:
+async def synthesize(
+    state: AgentState,
+    runtime: Runtime[RuntimeContext],
+) -> dict:
     """
     Generate a final answer without allowing further tool calls.
     The latest assistant tool-call request is removed because
@@ -323,8 +367,12 @@ async def synthesize(state: AgentState) -> dict:
         messages_for_model
     )
 
-    response = await llm.generate(
+    model = runtime.context.model
+    gateway = LLMGateway.for_model(model)
+
+    response = await gateway.generate(
         messages=groq_messages,
+        model=model,
         # No tools are supplied here.
     )
 

@@ -11979,3 +11979,1744 @@ socket.gaierror: [Errno -3] Temporary failure in name resolution
 2026-12-06 19:58:10,995 [INFO] 1 change detected
 2026-12-06 19:58:11,346 [INFO] 1 change detected
 2026-12-06 19:58:11,697 [INFO] 1 change detected
+2026-12-06 18:16:43,382 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:16:48,392 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:16:53,401 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:16:58,410 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:17:03,422 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:17:08,432 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:17:13,443 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:17:18,454 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:17:23,515 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:17:28,561 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:17:33,569 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:17:39,880 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:17:44,891 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:17:49,900 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:17:54,909 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:17:59,919 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:18:04,928 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:18:09,938 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:18:14,948 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:18:19,956 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:18:24,966 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:18:29,978 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:18:34,986 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:18:39,995 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:18:45,004 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:18:50,015 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:18:55,023 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:19:00,033 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:19:05,043 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:19:10,051 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:19:15,060 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:19:20,069 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:19:25,077 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:19:30,089 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:19:35,100 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:19:40,111 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:20:12,904 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:20:17,914 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:20:22,923 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:20:27,932 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:20:32,942 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:20:37,952 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:20:42,961 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:20:47,971 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:20:52,982 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:20:57,992 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:21:03,004 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:21:08,015 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:21:13,024 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:21:18,034 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:21:23,045 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:21:28,055 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:21:33,064 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:21:38,073 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:21:43,084 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:21:48,093 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:21:53,101 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:21:58,109 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:22:03,118 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:22:08,128 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:22:13,138 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:22:18,148 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:22:23,157 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:22:28,167 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:22:33,180 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:22:38,189 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:22:43,197 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:22:48,220 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:22:50,454 [INFO] HTTP Request: GET https://api.github.com/user/repos?page=1&per_page=30&sort=updated&direction=desc&visibility=all&affiliation=owner%2Ccollaborator%2Corganization_member "HTTP/1.1 401 Unauthorized"
+2026-12-06 18:22:53,228 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:22:58,238 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:23:03,249 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:23:08,261 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:23:13,270 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:23:18,280 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:23:23,290 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:23:28,301 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:23:33,310 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:23:38,319 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:23:43,329 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:23:48,337 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:23:53,345 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:23:58,354 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:24:02,906 [INFO] HTTP Request: GET https://api.github.com/user/repos?page=1&per_page=30&sort=updated&direction=desc&visibility=all&affiliation=owner%2Ccollaborator%2Corganization_member "HTTP/1.1 200 OK"
+2026-12-06 18:24:03,365 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:24:08,376 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:24:13,386 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:24:18,396 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:24:23,407 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:24:28,417 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:24:33,428 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:24:38,438 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:24:43,448 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:24:48,457 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:24:53,465 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:24:58,475 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:25:03,487 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:25:08,495 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:25:13,505 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:25:18,516 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:25:23,524 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:25:28,534 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:25:33,543 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:25:38,552 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:25:42,924 [INFO] HTTP Request: GET https://api.github.com/repos/S8kuiry/Unravel/git/trees/main?recursive=1 "HTTP/1.1 200 OK"
+2026-12-06 18:25:43,562 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:25:48,573 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:25:48,656 [INFO] HTTP Request: GET https://api.github.com/repos/S8kuiry/Unravel/tarball/main "HTTP/1.1 302 Found"
+2026-12-06 18:25:49,494 [INFO] HTTP Request: GET https://codeload.github.com/S8kuiry/Unravel/legacy.tar.gz/refs/heads/main "HTTP/1.1 200 OK"
+2026-12-06 18:25:53,584 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:25:55,102 [INFO] HTTP Request: POST http://inngest:8288/e/NO_EVENT_KEY_SET "HTTP/1.1 200 OK"
+2026-12-06 18:25:56,540 [INFO] Claimed 5 indexing job(s)
+2026-12-06 18:25:58,591 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:26:01,305 [INFO] Claimed 5 indexing job(s)
+2026-12-06 18:26:01,830 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:02,009 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:02,452 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:02,459 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:03,598 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:03,600 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:26:05,229 [INFO] Indexed server/services/context/__init__.py (1 chunks)
+2026-12-06 18:26:05,362 [INFO] Indexed server/requirements.txt (1 chunks)
+2026-12-06 18:26:05,443 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:05,566 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:06,185 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:06,186 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:06,432 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:07,038 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:07,823 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:08,612 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:26:08,641 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:09,859 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:09,930 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:09,963 [INFO] Indexed LANGGRAPH_PLAN.md (1 chunks)
+2026-12-06 18:26:10,069 [INFO] Indexed server/tests/test_structure.py (2 chunks)
+2026-12-06 18:26:10,490 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:10,607 [INFO] Indexed server/index.py (1 chunks)
+2026-12-06 18:26:11,023 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:11,160 [INFO] Indexed server/services/agent/graph.py (1 chunks)
+2026-12-06 18:26:12,202 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:12,635 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:12,863 [INFO] Indexed server/services/agent/llm_adapter.py (2 chunks)
+2026-12-06 18:26:13,296 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:13,620 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:26:14,650 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:15,080 [INFO] Indexed server/services/agent/agent.py (4 chunks)
+2026-12-06 18:26:15,644 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:17,068 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:17,861 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:18,629 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:26:19,426 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:20,681 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:22,157 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:23,643 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:26:24,195 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:24,675 [INFO] Indexed TOOLS_SPEC.md (7 chunks)
+2026-12-06 18:26:24,942 [INFO] HTTP Request: POST http://inngest:8288/e/NO_EVENT_KEY_SET "HTTP/1.1 200 OK"
+2026-12-06 18:26:26,092 [INFO] Claimed 5 indexing job(s)
+2026-12-06 18:26:26,732 [INFO] Indexed server/tools/tool_helper.py (8 chunks)
+2026-12-06 18:26:27,040 [INFO] HTTP Request: POST http://inngest:8288/e/NO_EVENT_KEY_SET "HTTP/1.1 200 OK"
+2026-12-06 18:26:28,559 [INFO] Claimed 4 indexing job(s)
+2026-12-06 18:26:28,652 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:26:29,762 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:29,967 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:29,977 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:30,326 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:30,523 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:32,272 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:32,299 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:32,300 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:32,459 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:32,806 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:32,911 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:32,950 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:33,160 [INFO] Indexed server/services/agent/state.py (1 chunks)
+2026-12-06 18:26:33,661 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:26:34,019 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:34,796 [INFO] Indexed server/tests/test_agent_graph.py (2 chunks)
+2026-12-06 18:26:35,000 [INFO] Indexed server/services/context/config.py (1 chunks)
+2026-12-06 18:26:35,122 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:35,133 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:35,146 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:35,277 [INFO] Indexed server/tests/test_agent_budget.py (2 chunks)
+2026-12-06 18:26:35,333 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:36,493 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:38,377 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:38,574 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:38,670 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:26:38,729 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:39,156 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:39,203 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:40,849 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:40,866 [INFO] Indexed server/tools/definitions.py (3 chunks)
+2026-12-06 18:26:41,089 [INFO] Indexed server/services/agent/nodes.py (4 chunks)
+2026-12-06 18:26:41,790 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:42,119 [INFO] Indexed server/utils/formatter.py (3 chunks)
+2026-12-06 18:26:43,243 [INFO] Indexed server/services/agent/tools.py (5 chunks)
+2026-12-06 18:26:43,542 [INFO] HTTP Request: POST http://inngest:8288/e/NO_EVENT_KEY_SET "HTTP/1.1 200 OK"
+2026-12-06 18:26:43,676 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:26:43,875 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:46,670 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:48,686 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:26:49,623 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-06 18:26:53,168 [INFO] Indexed server/tools/repository_tools.py (7 chunks)
+2026-12-06 18:26:53,441 [INFO] HTTP Request: POST http://inngest:8288/e/NO_EVENT_KEY_SET "HTTP/1.1 200 OK"
+2026-12-06 18:26:53,696 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:26:58,704 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:27:03,715 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:27:08,725 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:27:13,736 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:27:18,745 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:27:23,756 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:27:28,765 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:27:33,776 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:27:38,785 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:27:43,795 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:27:48,804 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:27:53,814 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:27:58,823 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:28:03,833 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:28:08,844 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:28:13,852 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:28:18,863 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:28:23,875 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:28:28,884 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:28:33,890 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:28:38,898 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:28:43,908 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:28:48,918 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:28:53,926 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:28:58,934 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:29:03,944 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:29:08,951 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:29:13,959 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:29:18,967 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:29:23,975 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:29:28,983 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:29:33,990 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:29:38,998 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:29:44,008 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:29:49,018 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:29:54,090 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:29:59,100 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:30:04,110 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:30:09,160 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:30:14,208 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:30:20,382 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:30:25,434 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:30:30,445 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:30:35,456 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:30:40,463 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:30:45,472 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:30:50,484 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:30:55,495 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:31:00,507 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:31:05,516 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:31:10,526 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:31:15,536 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:31:20,544 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:31:25,554 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:31:30,563 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:31:35,571 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:31:40,582 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:31:45,592 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:31:50,601 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:31:55,611 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:32:00,621 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:32:05,630 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:32:10,637 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:32:15,647 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:32:20,656 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:32:25,664 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:32:30,672 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:32:35,719 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:32:40,728 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:32:45,737 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:32:50,747 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:32:55,760 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:33:00,770 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:33:05,780 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:33:10,792 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:33:15,803 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:33:20,813 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:33:25,823 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:33:30,833 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:33:35,844 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:33:40,854 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:33:45,866 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:33:50,879 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:33:55,889 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:34:00,901 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:34:05,909 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:34:10,919 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:34:15,930 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:34:20,940 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:34:25,950 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:34:30,960 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:34:35,971 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:34:40,980 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:34:46,040 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:34:51,051 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:34:56,065 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:35:01,076 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:35:06,087 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:35:11,098 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:35:16,246 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:35:21,258 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:35:26,269 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:35:31,324 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:35:36,335 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:35:41,345 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:35:46,360 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:35:51,372 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:35:56,385 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:36:01,399 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:36:06,411 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:36:11,423 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:36:16,434 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:36:21,444 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:36:26,452 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:36:31,460 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:36:36,468 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:36:41,477 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:36:46,488 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:36:51,496 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:36:56,504 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:37:01,515 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:37:06,524 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:37:11,534 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:37:16,542 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:37:21,552 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:37:26,560 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:37:31,571 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:37:36,580 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:37:41,588 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:37:46,597 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:37:51,604 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:37:56,612 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:38:01,621 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:38:06,629 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:38:11,637 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:38:16,646 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:38:21,656 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:38:26,667 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:38:31,675 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:38:36,685 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:38:41,694 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:38:46,706 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:38:51,765 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:38:56,776 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:39:01,786 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:39:06,797 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:39:11,807 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:39:16,866 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:39:21,875 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:39:26,885 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:39:31,895 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:39:36,903 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:39:41,912 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:39:46,922 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:39:51,933 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:39:56,943 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:40:01,951 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:40:06,961 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:40:11,971 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:40:16,980 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:40:21,989 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:40:26,998 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:40:32,008 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:40:37,016 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:40:42,027 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:40:47,037 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:40:52,047 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:40:57,058 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:41:02,067 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:41:07,077 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:41:12,086 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:41:17,095 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:41:22,105 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:41:27,115 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:41:32,123 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:41:37,132 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:41:42,141 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:41:47,151 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:41:52,161 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:41:57,170 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:42:02,183 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:42:07,194 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:42:12,205 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:42:17,219 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:42:22,233 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:42:27,244 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:42:32,255 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:42:37,267 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:42:42,278 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:42:47,288 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:42:52,297 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:42:57,308 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:43:02,319 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:43:07,331 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:43:12,345 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:43:17,360 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:43:22,370 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:43:27,380 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:43:32,391 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:43:37,402 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:43:42,412 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:43:47,423 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:43:52,432 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:43:57,444 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:44:02,454 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:44:07,464 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:44:12,474 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:44:17,537 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:44:22,548 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:44:27,608 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:44:32,619 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:44:37,630 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:44:42,641 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:44:47,655 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:44:52,718 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:44:57,730 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:45:02,740 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:45:07,752 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:45:12,763 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:45:17,774 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:45:22,834 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:45:27,846 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:45:32,859 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:45:37,868 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:45:42,879 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:45:49,519 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:45:54,529 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:45:59,540 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:46:04,551 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:46:09,563 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:46:15,911 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:46:20,923 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:46:25,934 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:46:30,946 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:46:35,959 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:46:40,970 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:46:45,981 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:46:50,993 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:46:56,004 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:47:01,014 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:47:06,025 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:47:11,035 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:47:16,042 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:47:21,050 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:47:26,060 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:47:31,070 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:47:36,078 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:47:41,088 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:47:46,098 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:47:51,106 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-06 18:47:56,114 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 01:55:08,668 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:55:08,669 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:55:08,669 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:55:08,669 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:55:08,669 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:55:08,669 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:55:08,669 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:55:08,669 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:55:12,668 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:55:12,669 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:55:28,675 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:55:28,677 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:55:44,681 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:55:44,682 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:56:00,686 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:56:00,686 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:56:16,691 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:56:16,693 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:56:32,695 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:56:32,698 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:56:48,701 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:56:48,704 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:57:04,707 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:57:04,707 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:57:20,723 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:57:20,724 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:57:36,731 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:57:36,732 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:57:52,736 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:57:52,737 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:58:08,741 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:58:08,742 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:58:24,747 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:58:24,747 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:58:40,751 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:58:40,752 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:58:56,759 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:58:56,792 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:59:12,769 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:59:12,798 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:59:28,775 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:59:28,803 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:59:44,781 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 01:59:44,809 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:00:00,786 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:00:00,815 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:00:16,791 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:00:16,821 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:00:32,796 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:00:32,827 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:00:48,801 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:00:48,832 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:01:04,807 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:01:04,837 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:01:20,812 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:01:20,843 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:01:36,817 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:01:36,849 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:01:52,823 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:01:52,853 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:02:08,826 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:02:08,859 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:02:09,764 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:02:09,772 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:02:09,862 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:02:10,608 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:06:01,955 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:06:17,969 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:06:17,969 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:06:33,969 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:06:33,971 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:06:38,980 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:06:49,966 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:06:54,976 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:06:59,987 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:07:04,996 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:07:10,002 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:07:16,165 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:07:21,178 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:07:30,412 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:07:40,761 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:07:45,769 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:07:50,779 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:07:55,788 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:08:14,336 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:08:15,797 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:08:20,807 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:08:25,819 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:08:30,828 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:08:35,841 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:08:40,853 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:08:45,862 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:08:50,869 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:08:55,874 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:09:15,514 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:09:15,885 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:09:20,896 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:09:25,908 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:09:30,918 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:09:35,928 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:09:40,938 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:09:45,948 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:09:50,958 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:09:55,967 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:10:16,170 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:10:16,171 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:10:21,181 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:10:26,191 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:10:31,201 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:10:36,210 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:10:41,220 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:11:01,224 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:11:01,227 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:11:06,237 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:11:11,247 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:11:16,257 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:11:21,267 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:11:26,277 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:11:31,288 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:11:48,704 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:11:51,298 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:11:56,308 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:12:01,319 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:12:06,327 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:12:11,336 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:12:16,346 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:12:21,355 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:12:26,365 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:12:31,372 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:21:23,826 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:21:23,837 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:21:23,852 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:21:23,864 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:21:23,872 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:21:39,823 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:21:39,824 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:21:39,825 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:21:39,826 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:21:39,827 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:22:26,001 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:22:26,002 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:22:26,003 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:22:42,011 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:22:58,014 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:23:14,023 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:24:37,256 [ERROR] Unexpected error during token validation: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 974, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/security/auth.py", line 90, in verify_firebase_token
+    resp = requests.get(GOOGLE_CERTS_URL, timeout=5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+2026-12-07 02:24:37,257 [ERROR] Unexpected error during token validation: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 974, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/security/auth.py", line 90, in verify_firebase_token
+    resp = requests.get(GOOGLE_CERTS_URL, timeout=5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+2026-12-07 02:24:37,257 [ERROR] Unexpected error during token validation: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 974, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/security/auth.py", line 90, in verify_firebase_token
+    resp = requests.get(GOOGLE_CERTS_URL, timeout=5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+2026-12-07 02:24:37,258 [ERROR] Unexpected error during token validation: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 974, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/security/auth.py", line 90, in verify_firebase_token
+    resp = requests.get(GOOGLE_CERTS_URL, timeout=5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+2026-12-07 02:24:37,277 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:24:37,284 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:24:37,284 [ERROR] Future exception was never retrieved
+future: <Future finished exception=gaierror(-3, 'Temporary failure in name resolution')>
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-07 02:24:54,309 [ERROR] Unexpected error during token validation: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 974, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/security/auth.py", line 90, in verify_firebase_token
+    resp = requests.get(GOOGLE_CERTS_URL, timeout=5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+2026-12-07 02:25:12,329 [ERROR] Unexpected error during token validation: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 974, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/security/auth.py", line 90, in verify_firebase_token
+    resp = requests.get(GOOGLE_CERTS_URL, timeout=5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+2026-12-07 02:25:32,346 [ERROR] Unexpected error during token validation: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 974, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/security/auth.py", line 90, in verify_firebase_token
+    resp = requests.get(GOOGLE_CERTS_URL, timeout=5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.googleapis.com', port=443): Max retries exceeded with url: /robot/v1/metadata/x509/securetoken@system.gserviceaccount.com (Caused by NameResolutionError("HTTPSConnection(host='www.googleapis.com', port=443): Failed to resolve 'www.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+2026-12-07 02:25:54,069 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:25:54,070 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:25:59,078 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:26:10,071 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:26:16,160 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:26:21,171 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:26:26,181 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:26:31,193 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:26:36,204 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:26:41,215 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:26:46,225 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:26:51,242 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:26:56,253 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:27:02,802 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:27:07,811 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:27:16,161 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:27:21,171 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:27:26,181 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:27:31,191 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:27:36,200 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:27:41,209 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:27:53,587 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:28:02,059 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:28:11,647 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:28:16,661 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:28:21,670 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:28:26,681 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:28:31,691 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:28:36,703 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:28:51,348 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:28:56,359 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:29:01,367 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:29:06,373 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:29:11,380 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:29:16,390 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:29:21,401 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:29:26,411 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:29:31,419 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:29:36,426 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:29:41,435 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:29:46,442 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:29:51,452 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:29:56,461 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:30:16,160 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:30:16,471 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:30:21,477 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:30:26,485 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:30:31,492 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:30:36,502 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:30:41,512 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:30:46,523 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:30:51,529 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:30:56,539 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:31:10,382 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:31:15,392 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:31:20,401 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:31:25,411 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:31:30,418 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:31:35,424 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:31:40,434 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:31:45,441 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:31:50,451 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:32:04,151 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:32:09,161 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:32:14,169 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:32:19,178 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:32:24,188 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:32:29,196 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:32:34,202 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:32:39,208 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:32:44,215 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:32:49,219 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:32:54,264 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:32:59,274 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:33:16,164 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:33:21,311 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:33:26,321 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:33:31,381 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:33:36,391 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:33:41,402 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:33:46,413 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:33:51,424 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:33:56,434 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:34:14,149 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:34:16,441 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:34:21,452 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:34:26,457 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:34:31,466 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:34:36,474 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:34:41,482 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:34:46,490 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:34:51,501 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:34:56,510 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:35:01,520 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:35:16,160 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:35:21,168 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:35:26,177 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:35:31,181 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:35:36,190 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:35:41,199 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:35:46,209 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:35:51,220 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:35:56,250 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:36:18,017 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:36:18,017 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:36:23,027 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:36:28,038 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 02:36:33,047 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:31:22,369 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:31:22,662 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:31:22,817 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:31:27,826 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:31:29,064 [INFO] HTTP Request: GET https://api.github.com/repos/S8kuiry/Unravel/git/trees/main?recursive=1 "HTTP/1.1 401 Unauthorized"
+2026-12-07 03:31:32,836 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:31:37,845 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:31:42,855 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:31:47,662 [INFO] HTTP Request: GET https://api.github.com/repos/S8kuiry/Unravel/git/trees/main?recursive=1 "HTTP/1.1 200 OK"
+2026-12-07 03:31:47,861 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:31:52,869 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:31:57,880 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:32:02,889 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:32:07,898 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:32:12,908 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:32:17,918 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:32:22,928 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:32:27,941 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:32:32,951 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:32:37,963 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:32:42,972 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:32:47,979 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:32:52,988 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:32:57,993 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:33:03,003 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:33:08,012 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:33:13,022 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:33:18,029 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:33:23,037 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:33:28,047 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:33:33,056 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:33:38,065 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:33:41,508 [INFO] CONVERSATION created | conversation_id=234f60c2-8fee-40b5-b67d-5ad7515af0f1 repo_id=80493b41-cfc6-4f93-91e5-43e86000b56b uid=XAFkwm3OVQVJojgnzPp35NR78Og2
+2026-12-07 03:33:43,075 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:33:44,818 [ERROR] Failed to process message 5828d5a3-5202-4a05-a358-ce0d21c14525
+Traceback (most recent call last):
+  File "/app/services/llm/providers/gemini_provider.py", line 118, in __init__
+    from openai import AsyncOpenAI
+ModuleNotFoundError: No module named 'openai'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/crud/conversation.py", line 251, in _stream_agent_sse
+    async for event in run_agent(
+  File "/app/services/agent/agent.py", line 317, in run_agent
+    gateway = LLMGateway.for_model(model)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/services/llm/gateway.py", line 32, in for_model
+    return cls._get_cached(provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/services/llm/gateway.py", line 37, in _get_cached
+    return cls(provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/services/llm/gateway.py", line 17, in __init__
+    self.provider = GeminiProvider()
+                    ^^^^^^^^^^^^^^^^
+  File "/app/services/llm/providers/gemini_provider.py", line 120, in __init__
+    raise RuntimeError(
+RuntimeError: Gemini provider requires the 'openai' package. Install it with: pip install openai
+2026-12-07 03:33:48,084 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:33:53,093 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:33:58,100 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:34:03,108 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:34:08,115 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:34:13,125 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:34:18,132 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:34:23,138 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:34:28,148 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:34:33,159 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:34:38,168 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:34:43,175 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:34:48,185 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:34:53,193 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:34:58,201 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:35:03,206 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:35:08,216 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:35:13,222 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:35:18,230 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:35:23,240 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:35:28,246 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:35:33,256 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:35:38,270 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:35:43,281 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:36:36,170 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:36:41,182 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:36:44,796 [INFO] HTTP Request: GET https://api.github.com/repos/S8kuiry/Unravel/git/trees/main?recursive=1 "HTTP/1.1 200 OK"
+2026-12-07 03:36:46,192 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:36:49,253 [ERROR] Failed to process message 5383320b-3964-45b7-8b11-ee64ff72f53a
+Traceback (most recent call last):
+  File "/app/services/llm/providers/gemini_provider.py", line 118, in __init__
+    from openai import AsyncOpenAI
+ModuleNotFoundError: No module named 'openai'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/crud/conversation.py", line 251, in _stream_agent_sse
+    async for event in run_agent(
+  File "/app/services/agent/agent.py", line 317, in run_agent
+    gateway = LLMGateway.for_model(model)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/services/llm/gateway.py", line 32, in for_model
+    return cls._get_cached(provider)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/services/llm/gateway.py", line 37, in _get_cached
+    return cls(provider=provider)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/services/llm/gateway.py", line 17, in __init__
+    self.provider = GeminiProvider()
+                    ^^^^^^^^^^^^^^^^
+  File "/app/services/llm/providers/gemini_provider.py", line 120, in __init__
+    raise RuntimeError(
+RuntimeError: Gemini provider requires the 'openai' package. Install it with: pip install openai
+2026-12-07 03:36:51,201 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:36:56,209 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:37:01,218 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:37:06,227 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:38:13,246 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:38:18,257 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:38:23,267 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:40:39,463 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:40:44,472 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:40:49,481 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:40:54,490 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:40:59,498 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:41:04,506 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:41:09,516 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:41:14,524 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:41:19,534 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:41:24,544 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:41:29,553 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:41:34,563 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:41:39,570 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:41:44,576 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:41:49,585 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:41:54,593 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:41:59,601 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:42:04,609 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:42:09,614 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:42:14,624 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:42:19,632 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:42:24,644 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:42:29,652 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:42:34,659 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:42:39,668 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:42:44,678 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:42:49,685 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:42:54,694 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:42:59,702 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:43:04,711 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:43:09,719 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:43:14,726 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:43:19,735 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:43:24,744 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:43:29,755 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:43:34,763 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:43:39,768 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:43:56,186 [INFO] Retrying request in 0.452577 seconds (retry 1 of 2)
+2026-12-07 03:45:51,317 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:45:56,329 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:46:01,340 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:46:06,349 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:46:11,357 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:46:16,365 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:46:21,375 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:46:24,873 [INFO] CONVERSATION created | conversation_id=1f1f78dc-7bdf-448a-9855-f5b26096af82 repo_id=80493b41-cfc6-4f93-91e5-43e86000b56b uid=XAFkwm3OVQVJojgnzPp35NR78Og2
+2026-12-07 03:46:26,655 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:46:27,406 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 03:46:28,991 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 03:46:28,993 [INFO] LLM response: ChatCompletionMessage(content='Hello! How can I help you with your repository today?', refusal=None, role='assistant', annotations=None, audio=None, function_call=None, tool_calls=None, extra_content={'google': {'thought_signature': 'EqQBCqEBAVjVB3tu4d8yqTAd8xwccSTbgIg5buBM6F3ve4X96yfIoX36orOwf02NWpQGIjbxpTFaNZJg05w6bs1KwnJoQDKSFMI4rb/Zr5rnUrBG6orELcfwsljUl090iv2V1hSVFhd/B2oTolXtQqeodrLn2Y062LpzIgcyr3M0mwF0OCzXaoZppgqQRSFTyzf5I6Vt4fK2/u3MHI5awdXOqqnUYVA='}})
+2026-12-07 03:46:31,660 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:46:36,670 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:46:41,696 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:46:46,730 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:46:51,741 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:46:56,751 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:47:05,078 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:47:10,088 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:47:15,098 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:47:20,104 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:47:25,109 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:47:30,115 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:47:35,123 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:47:40,129 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:47:45,134 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:47:50,158 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:47:55,165 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:48:00,182 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:48:05,191 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:48:10,202 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:48:15,211 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:48:20,220 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:48:25,230 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:48:30,236 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:48:35,246 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:48:40,253 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:48:45,260 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:48:49,219 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 03:48:49,226 [INFO] LLM response: ChatCompletionMessage(content=None, role='assistant', annotations=None, executed_tools=None, function_call=None, reasoning='The user asks: "can u explain me the code base about whats the project about". Need to explain the project. We need to look at repository to understand. We need to browse repository structure. Use get_repository_structure.', tool_calls=[ChatCompletionMessageToolCall(id='fc_ae10a1c0-52a5-4ded-b2b0-2835cc538774', function=Function(arguments='{"path":""}', name='get_repository_structure'), type='function')])
+2026-12-07 03:48:49,472 [INFO] Tool response: 
+------------------------------------------------------------------------------
+SUMMARY
+------------------------------------------------------------------------------
+Branch                : main
+Path                  : /
+Total Repo Files      : 113
+
+FILES
+------------------------------------------------------------------------------
+   1. .gitignore
+   2. LANGGRAPH_PLAN.md
+   3. TOOLS_SPEC.md
+   4. client/.dockerignore
+   5. client/.gitignore
+   6. client/Dockerfile.dev
+   7. client/README.md
+   8. client/api/conversation.ts
+   9. client/api/github.ts
+  10. client/api/ingestion.ts
+  11. client/api/sse.ts
+  12. client/api/user.ts
+  13. client/app/config/firebase.ts
+  14. client/app/config/font.ts
+  15. client/app/dashboard/layout.tsx
+  16. client/app/dashboard/page.tsx
+  17. client/app/dashboard/repo/[name]/page.tsx
+  18. client/app/globals.css
+  19. client/app/layout.tsx
+  20. client/app/page.tsx
+  21. client/components.json
+  22. client/components/DeleteModal.tsx
+  23. client/components/Panel.tsx
+  24. client/components/Providers.tsx
+  25. client/components/Sidebar.tsx
+  26. client/components/chat/ChatComposer.tsx
+  27. client/components/chat/ChatHome.tsx
+  28. client/components/chat/ChatView.tsx
+  29. client/components/chat/ConversationCard.tsx
+  30. client/components/chat/ConversationHome.tsx
+  31. client/components/chat/MarkdownRenderer.tsx
+  32. client/components/chat/MessageList.tsx
+  33. client/components/repositoryProgress.tsx
+  34. client/components/ui/terminal-demo.tsx
+  35. client/components/ui/terminal.tsx
+  36. client/components/workspace/BranchSelector.tsx
+  37. client/components/workspace/FileHandler.tsx
+  38. client/components/workspace/FileViewer.tsx
+  39. client/components/workspace/RepoList.tsx
+  40. client/components/workspace/RepoRow.tsx
+  41. client/components/workspace/Sharedpanel.tsx
+  42. client/components/workspace/StatsStrip.tsx
+  43. client/context/AuthContext.tsx
+  44. client/eslint.config.mjs
+  45. client/lib/chat/chatUrl.ts
+  46. client/lib/github-session.ts
+  47. client/lib/useExpandedFolders.tsx
+  48. client/lib/utils.ts
+  49. client/next.config.ts
+  50. client/package.json
+  51. client/postcss.config.mjs
+  52. client/tsconfig.json
+  53. client/types/conversation.ts
+  54. client/types/github.ts
+  55. client/types/prism-java.d.ts
+  56. client/types/user.ts
+  57. client/vercel.json
+  58. docker-compose.yml
+  59. server/.dockerignore
+  60. server/Dockerfile.dev
+  61. server/crud/conversation.py
+  62. server/crud/github.py
+  63. server/crud/repo_tarball.py
+  64. server/crud/user.py
+  65. server/db/database.py
+  66. server/index.py
+  67. server/ingestion/chunker.py
+  68. server/inngest_worker/indexing.py
+  69. server/inngest_worker/inngest_client.py
+  70. server/models/conversation.py
+  71. server/models/github.py
+  72. server/models/search.py
+  73. server/models/user.py
+  74. server/prompts/agent_prompts.py
+  75. server/requirements.txt
+  76. server/routers/conversation.py
+  77. server/routers/github.py
+  78. server/routers/ingestion.py
+  79. server/routers/search.py
+  80. server/routers/user.py
+  81. server/routers/websocket.py
+  82. server/security/auth.py
+  83. server/security/crypto.py
+  84. server/services/agent/agent.py
+  85. server/services/agent/graph.py
+  86. server/services/agent/llm_adapter.py
+  87. server/services/agent/nodes.py
+  88. server/services/agent/state.py
+  89. server/services/agent/tools.py
+  90. server/services/context/__init__.py
+  91. server/services/context/config.py
+  92. server/services/context/summarizer.py
+  93. server/services/context/token_counter.py
+  94. server/services/embedding_service.py
+  95. server/services/indexing_service.py
+  96. server/services/indexing_worker.py
+  97. server/services/llm/config.py
+  98. server/services/llm/gateway.py
+  99. server/services/llm/providers/groq_provider.py
+ 100. server/services/repository_progress.py
+ 101. server/services/search/hybrid_search.py
+ 102. server/services/search/keyword_search.py
+ 103. server/services/search/vector_search.py
+ 104. server/test.py
+ 105. server/tests/test_agent_budget.py
+ 106. server/tests/test_agent_graph.py
+ 107. server/tests/test_structure.py
+ 108. server/tools/definitions.py
+ 109. server/tools/repository_tools.py
+ 110. server/tools/tool_helper.py
+ 111. server/utils/formatter.py
+ 112. server/utils/sse.py
+ 113. server/vercel.json
+
+==============================================================================
+                  END OF RESULTS
+==============================================================================
+2026-12-07 03:48:50,268 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:48:51,613 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 03:48:51,614 [INFO] LLM response: ChatCompletionMessage(content=None, role='assistant', annotations=None, executed_tools=None, function_call=None, reasoning="We need to explain the code base and what the project is about. Use repository structure to infer purpose. Likely a web app with client (Next.js) and server (FastAPI? Actually Python). It includes chat, repository ingestion, search, LLM agent, etc. Let's inspect some key files like README maybe.", tool_calls=[ChatCompletionMessageToolCall(id='fc_39937c50-c4d1-4bf4-882a-0e70b789ddc8', function=Function(arguments='{"mode":"keyword","path":"client/README.md","query":""}', name='search_file_content'), type='function')])
+2026-12-07 03:48:52,904 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-07 03:48:52,905 [INFO] LLM response: ChatCompletionMessage(content=None, role='assistant', annotations=None, executed_tools=None, function_call=None, reasoning="We need to explain the code base and what the project is about. We need to browse README files. Let's open client/README.md.", tool_calls=[ChatCompletionMessageToolCall(id='fc_2590957b-b225-4f25-ab5a-bd9f4f33d30b', function=Function(arguments='{"limit_lines":200,"path":"client/README.md"}', name='read_file'), type='function')])
+2026-12-07 03:48:53,600 [INFO] Tool response: 
+------------------------------------------------------------------------------
+SUMMARY
+------------------------------------------------------------------------------
+Path                  : client/README.md
+Start Line            : 1
+End Line              : 36
+Total Lines           : 36
+Truncated             : False
+
+RESULTS (1)
+------------------------------------------------------------------------------
+
+[1]
+File                  : client/README.md
+Start Line            : 1
+End Line              : 36
+Total Lines           : 36
+Truncated             : False
+
+CODE
+------------------------------------------------------------------------------
+   1 | This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+   2 | 
+   3 | ## Getting Started
+   4 | 
+   5 | First, run the development server:
+   6 | 
+   7 | ```bash
+   8 | npm run dev
+   9 | # or
+  10 | yarn dev
+  11 | # or
+  12 | pnpm dev
+  13 | # or
+  14 | bun dev
+  15 | ```
+  16 | 
+  17 | Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+  18 | 
+  19 | You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+  20 | 
+  21 | This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+  22 | 
+  23 | ## Learn More
+  24 | 
+  25 | To learn more about Next.js, take a look at the following resources:
+  26 | 
+  27 | - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+  28 | - [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+  29 | 
+  30 | You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+  31 | 
+  32 | ## Deploy on Vercel
+  33 | 
+  34 | The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+  35 | 
+  36 | Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+------------------------------------------------------------------------------
+
+==============================================================================
+                  END OF RESULTS
+==============================================================================
+2026-12-07 03:48:54,275 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-07 03:48:54,276 [ERROR] Failed to process message dce51294-1f74-4917-b730-38b6aec7a561
+Traceback (most recent call last):
+  File "/app/crud/conversation.py", line 251, in _stream_agent_sse
+    async for event in run_agent(
+  File "/app/services/agent/agent.py", line 399, in run_agent
+    response = await gateway.generate(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/services/llm/gateway.py", line 49, in generate
+    return await self.provider.generate(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/services/llm/providers/groq_provider.py", line 98, in generate
+    response = await client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/groq/resources/chat/completions.py", line 951, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/groq/_base_client.py", line 1856, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/groq/_base_client.py", line 1655, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'Tool choice is none, but model called a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{"name": "read_file", "arguments": {"path":"server/index.py","limit_lines":200}}'}}
+2026-12-07 03:48:55,279 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:49:00,289 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:49:05,297 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:49:10,305 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:49:15,314 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:49:20,322 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:49:25,331 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:49:30,339 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:49:35,347 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:49:40,355 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"
+2026-12-07 03:49:45,364 [INFO] HTTP Request: POST http://inngest:8288/fn/register "HTTP/1.1 200 OK"

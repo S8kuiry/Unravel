@@ -34,3 +34,4 @@ class RuntimeContext:
 
     session_factory: async_sessionmaker[AsyncSession]
     max_steps: int = 8
+    model: str | None = None

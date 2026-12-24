@@ -22,7 +22,6 @@ from prompts.agent_prompts import AGENT_SYSTEM_PROMPT
 
 logger = logging.getLogger(__name__)
 
-llm = LLMGateway()
 MAX_TOOL_ITERATIONS = 3
 
 async def _call_tool(
@@ -312,7 +311,10 @@ async def run_agent(
     branch: str,
     conversation_id: UUID,
     user_message_id: UUID,
+    model: str | None = None,
 ) -> AsyncGenerator[dict, None]:
+
+    gateway = LLMGateway.for_model(model)
 
     messages = [
         {"role": "system", "content": AGENT_SYSTEM_PROMPT},
@@ -323,8 +325,9 @@ async def run_agent(
 
     for _ in range(MAX_TOOL_ITERATIONS):
 
-        response = await llm.generate(
+        response = await gateway.generate(
             messages=messages,
+            model=model,
             tools=AVAILABLE_TOOLS,
             tool_choice="auto",
         )
@@ -393,7 +396,10 @@ async def run_agent(
             ),
         })
 
-        response = await llm.generate(messages=messages)
+        response = await gateway.generate(
+            messages=messages,
+            model=model,
+        )
         answer = (response.content or "").strip()
 
     if not answer:

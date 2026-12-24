@@ -35,7 +35,6 @@ from crud.conversation import (
 )
 
 logger = logging.getLogger(__name__)
-llm_gateway = LLMGateway()
 router = APIRouter(prefix="/conversations", tags=["conversations"])
 
 
@@ -246,7 +245,9 @@ async def generate_conversation_title(
     if current and not normalized.startswith(current):
         return conversation
 
-    new_title = await llm_gateway.generate_title(request.content)
+    new_title = await LLMGateway.for_model(request.model).generate_title(
+        request.content
+    )
 
     if not new_title:
         return conversation  # keep the fallback title

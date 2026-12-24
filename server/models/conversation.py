@@ -133,6 +133,7 @@ class ConversationCreateRequest(BaseModel):
 
 class ConversationTitleRequest(BaseModel):
     content: str = Field(min_length=1, max_length=2000)
+    model: str | None = None
 
 
 # ==========================================
@@ -144,6 +145,7 @@ class MessageCreateRequest(BaseModel):
     branch: str = Field(min_length=1)
     role: Literal["user", "agent"] = "user"
     context: list[dict] | None = None
+    model: str | None = None
     
 
 
