@@ -31,11 +31,17 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[
-        logging.StreamHandler(),          # still prints to terminal
-        logging.FileHandler("app.log"),   # also saves to app.log
+        logging.StreamHandler(),          # prints to terminal / Vercel logs
     ],
     force=True,  # ensures this overrides Uvicorn's default config
 )
+
+# File logging only works on a writable filesystem (local dev).
+# Vercel's /var/task is read-only, so skip FileHandler there.
+try:
+    logging.getLogger().addHandler(logging.FileHandler("/tmp/app.log"))
+except (OSError, PermissionError):
+    pass
 
 logger = logging.getLogger(__name__)
 

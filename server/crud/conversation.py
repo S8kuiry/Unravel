@@ -291,7 +291,7 @@ async def _stream_agent_sse(
             )
         raise
 
-    except Exception:
+    except Exception as exc:
         logger.exception(
             "Failed to process message %s",
             user_message_id,
@@ -304,7 +304,11 @@ async def _stream_agent_sse(
                 message_id=user_message_id,
             )
 
+        # Surface the underlying provider error (e.g. token-limit
+        # exceeded, rate limit, model unavailable) to the frontend.
+        error_message = str(exc).strip() or "Failed to generate response."
+
         yield _format_sse_event({
             "type": "error",
-            "message": "Failed to generate response.",
+            "message": error_message,
         })

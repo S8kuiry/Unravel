@@ -8,14 +8,14 @@ chat and title generation when the user has not selected anything.
 # Selectable chat models. `provider` decides which LLMGateway is used.
 # Selectable chat models. `provider` decides which LLMGateway is used.
 CHAT_MODELS = [
-    {"id": "openai/gpt-oss-120b", "provider": "groq", "label": "GPT-OSS 120B (Groq)"},
-    {"id": "openai/gpt-oss-20b", "provider": "groq", "label": "GPT-OSS 20B (Groq)"},
+    # {"id": "openai/gpt-oss-120b", "provider": "groq", "label": "GPT-OSS 120B (Groq)"},
+    # {"id": "openai/gpt-oss-20b", "provider": "groq", "label": "GPT-OSS 20B (Groq)"},
     {"id": "gemini-3.5-flash-lite", "provider": "gemini", "label": "Gemini 3.5 Flash Lite"},
     {"id": "gemini-3.1-flash-lite", "provider": "gemini", "label": "Gemini 3.1 Flash Lite"},
 ]
 
 # Used for chat + title creation when nothing is selected (or unknown id).
-DEFAULT_CHAT_MODEL = "gemini-3.8-flash"
+DEFAULT_CHAT_MODEL = "gemini-3.5-flash-lite"
 
 
 # Provider used when a model id is missing/unknown.
@@ -25,7 +25,7 @@ DEFAULT_PROVIDER = "gemini"
 # they are chosen automatically based on the chat model's provider.
 DEFAULT_TITLE_MODELS = {
     "groq": "openai/gpt-oss-20b",
-    "gemini": "gemini-3.5-flash-lite",
+    "gemini": "gemini-3.1-flash-lite",
 }
 
 _BY_ID = {model["id"]: model for model in CHAT_MODELS}
