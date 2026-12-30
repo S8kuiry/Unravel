@@ -1,5 +1,5 @@
 
-from sqlalchemy import and_, select
+from sqlalchemy import and_, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
@@ -46,23 +46,34 @@ async def enqueue_fetched_files_for_indexing(
         )
     )
 
-    # 2. Insert indexing jobs
-    # ON CONFLICT prevents duplicate jobs for the same file version
+    # 2. Insert jobs, or retry a prior failed/skipped attempt now that the
+    # matching cached content is available and verified.
     stmt = (
         pg_insert(RepoIndexJob)
         .from_select(
             ["repo_id", "branch", "path", "blob_sha"],
             eligible_files,
         )
-        .on_conflict_do_nothing(
-            constraint="uq_repo_index_job_file_version"
+        .on_conflict_do_update(
+            constraint="uq_repo_index_job_file_version",
+            set_={
+                "status": "pending",
+                "attempts": 0,
+                "available_at": func.now(),
+                "locked_by": None,
+                "lease_expires_at": None,
+                "last_error": None,
+                "completed_at": None,
+                "updated_at": func.now(),
+            },
+            where=RepoIndexJob.status.in_(("failed", "skipped")),
         )
         .returning(RepoIndexJob.id)
     )
 
     result = await db.execute(stmt)
-    # RETURNING includes only rows actually inserted; conflicts are skipped.
-    # AsyncSession may return a ChunkedIteratorResult, which has no rowcount.
+    # RETURNING includes inserted and re-queued rows. AsyncSession may return
+    # a ChunkedIteratorResult, which has no rowcount.
     created = len(result.scalars().all())
 
     return {

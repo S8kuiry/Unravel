@@ -265,6 +265,14 @@ async def _keyword_search_chunks(
         RepoChunk.repo_id == repo_id,
         RepoChunk.branch == branch,
         RepoChunk.path == path,
+        RepoChunk.blob_sha
+        == select(RepoFile.sha)
+        .where(
+            RepoFile.repo_id == RepoChunk.repo_id,
+            RepoFile.branch == RepoChunk.branch,
+            RepoFile.path == RepoChunk.path,
+        )
+        .scalar_subquery(),
     ]
 
     candidates = {}

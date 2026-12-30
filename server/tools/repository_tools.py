@@ -1,5 +1,5 @@
 from uuid import UUID
-from sqlalchemy import select, func
+from sqlalchemy import and_, select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.github import RepoFile, Repository, RepoChunk, RepoBlob
@@ -226,6 +226,15 @@ async def search_file_content(
     count_stmt = (
         select(func.count())
         .select_from(RepoChunk)
+        .join(
+            RepoFile,
+            and_(
+                RepoFile.repo_id == RepoChunk.repo_id,
+                RepoFile.branch == RepoChunk.branch,
+                RepoFile.path == RepoChunk.path,
+                RepoFile.sha == RepoChunk.blob_sha,
+            ),
+        )
         .where(
             RepoChunk.repo_id == repo_id,
             RepoChunk.branch == branch,

@@ -6,13 +6,17 @@ from sqlalchemy import select, func
 from langchain_core.messages import (
     AIMessage,
     HumanMessage,
+    SystemMessage,
     RemoveMessage,
+    ToolMessage
+    
 )
 from langchain_core.utils.function_calling import convert_to_openai_tool
 from langgraph.runtime import Runtime
 from services.llm.gateway import LLMGateway
 from services.context.token_counter import TokenCounter
 from services.context.config import ContextConfig
+from services.context.summarizer import ConversationSummarizer
 from .state import AgentState, RuntimeContext
 from .llm_adapter import (
     langchain_messages_to_groq,
@@ -30,14 +34,29 @@ _context_config = ContextConfig.from_env()
 _token_counter = TokenCounter()
 
 
-def _bound_messages(
+def _protected_tail_start(rest: list[dict]) -> int:
+    """
+    Return the index in ``rest`` where the protected tail begins.
+    Protects the latest user message and any trailing assistant/tool messages
+    so the current query and tool results are never truncated away.
+    """
+    for idx in range(len(rest) - 1, -1, -1):
+        if rest[idx].get("role") == "user":
+            return idx
+    # If no user message exists, protect at least the last message.
+    return max(0, len(rest) - 1)
+
+
+async def _bound_messages(
     messages: list[dict],
     tools: list[dict] | None,
     budget: int,
 ) -> list[dict]:
     """
-    Keep the request under ``budget`` tokens by preserving system message(s)
-    and dropping the oldest non-system messages first.
+    Keep the request under ``budget`` tokens by:
+    1. Summarizing older messages beyond the recent window via ConversationSummarizer.
+    2. Dropping oldest messages before the protected tail (latest user + tool messages).
+    Never drops the protected tail so Gemini always receives non-empty contents.
     """
 
     if _token_counter.count_request(messages, tools) <= budget:
@@ -46,10 +65,38 @@ def _bound_messages(
     system = [m for m in messages if m.get("role") == "system"]
     rest = [m for m in messages if m.get("role") != "system"]
 
-    while rest and _token_counter.count_request(system + rest, tools) > budget:
-        rest = rest[1:]
+    if not rest:
+        return system
 
-    return system + rest
+    recent_limit = _context_config.summary_window_exchanges
+    if len(rest) > recent_limit:
+        older = rest[:-recent_limit]
+        recent = rest[-recent_limit:]
+        try:
+            # summary_gateway = LLMGateway.for_model(_context_config.summary_model)
+            summary_gateway = _context_config.summary_model
+            logger.info('summary model'+summary_gateway)
+            summarizer = ConversationSummarizer(summary_gateway, _context_config)
+            summary = await summarizer.summarize(older)
+            if summary:
+                system = system + [
+                    {
+                        "role": "system",
+                        "content": f"Summary of earlier conversation:\n{summary}",
+                    }
+                ]
+                rest = recent
+        except Exception as exc:
+            logger.warning("Failed to summarize older messages: %s", exc)
+
+    tail_start = _protected_tail_start(rest)
+    droppable = rest[:tail_start]
+    protected = rest[tail_start:]
+
+    while droppable and _token_counter.count_request(system + droppable + protected, tools) > budget:
+        droppable = droppable[1:]
+
+    return system + droppable + protected
 
 
 # ============================================================
@@ -149,6 +196,14 @@ async def check_index(
         .where(
             RepoChunk.repo_id == repo_id,
             RepoChunk.branch == branch,
+            RepoChunk.blob_sha
+            == select(RepoFile.sha)
+            .where(
+                RepoFile.repo_id == RepoChunk.repo_id,
+                RepoFile.branch == RepoChunk.branch,
+                RepoFile.path == RepoChunk.path,
+            )
+            .scalar_subquery(),
         )
         .scalar_subquery()
     )
@@ -161,6 +216,14 @@ async def check_index(
         .where(
             RepoChunk.repo_id == repo_id,
             RepoChunk.branch == branch,
+            RepoChunk.blob_sha
+            == select(RepoFile.sha)
+            .where(
+                RepoFile.repo_id == RepoChunk.repo_id,
+                RepoFile.branch == RepoChunk.branch,
+                RepoFile.path == RepoChunk.path,
+            )
+            .scalar_subquery(),
         )
         .scalar_subquery()
     )
@@ -235,12 +298,69 @@ async def call_model(
         state["messages"]
     )
 
-    # Bound the request so the token count stays under the Groq TPM limit.
-    groq_messages = _bound_messages(
+    logger.info(
+        "call_model: converted %d state messages into %d groq messages",
+        len(state["messages"]),
+        len(groq_messages),
+    )
+
+    # Bound the request so the token count stays under the TPM limit,
+    # summarizing older history first and never dropping the latest user/tool turn.
+    groq_messages = await _bound_messages(
         groq_messages,
         GROQ_TOOL_SCHEMAS,
         _context_config.max_input_tokens,
     )
+
+    logger.info(
+        "call_model: after bounding, %d groq messages remain",
+        len(groq_messages),
+    )
+
+    # Safety guard: never send empty contents (or system-only messages) to the LLM.
+    if not groq_messages or not any(m.get("role") != "system" for m in groq_messages):
+        logger.warning(
+            "call_model: groq_messages is empty after conversion "
+            "(state had %d messages). Rebuilding from state.",
+            len(state["messages"]),
+        )
+        for m in state["messages"]:
+            # Handle both LangChain message objects and raw dicts.
+            if isinstance(m, SystemMessage):
+                groq_messages.append({"role": "system", "content": m.content})
+            elif isinstance(m, HumanMessage):
+                groq_messages.append({"role": "user", "content": m.content})
+            elif isinstance(m, AIMessage):
+                groq_messages.append({"role": "assistant", "content": m.content or ""})
+            elif isinstance(m, ToolMessage):
+                groq_messages.append({
+                    "role": "tool",
+                    "content": m.content,
+                    "tool_call_id": m.tool_call_id,
+                    "name": m.name or "tool",
+                })
+            elif isinstance(m, dict):
+                role = m.get("role", "user")
+                content = m.get("content", "")
+                if role == "system":
+                    groq_messages.append({"role": "system", "content": content})
+                elif role == "user":
+                    groq_messages.append({"role": "user", "content": content})
+                elif role == "assistant":
+                    groq_messages.append({"role": "assistant", "content": content})
+                elif role == "tool":
+                    groq_messages.append({
+                        "role": "tool",
+                        "content": content,
+                        "tool_call_id": m.get("tool_call_id", ""),
+                        "name": m.get("name", "tool"),
+                    })
+
+    if not groq_messages:
+        raise RuntimeError(
+            "Agent has no messages to send to the LLM "
+            f"(state had {len(state['messages'])} messages)"
+        )
 
     model = runtime.context.model
     gateway = LLMGateway.for_model(model)

@@ -33,5 +33,5 @@ class RuntimeContext:
     """
 
     session_factory: async_sessionmaker[AsyncSession]
-    max_steps: int = 8
+    max_steps: int = 6
     model: str | None = None

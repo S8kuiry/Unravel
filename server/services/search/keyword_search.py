@@ -1,10 +1,10 @@
 
 import logging
 import time
-from sqlalchemy import select, func
+from sqlalchemy import and_, select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models.github import RepoChunk
+from models.github import RepoChunk, RepoFile
 
 logger = logging.getLogger(__name__)
 
@@ -38,6 +38,15 @@ async def keyword_search(
 
     full_text_statement = (
         select(RepoChunk, rank)
+        .join(
+            RepoFile,
+            and_(
+                RepoFile.repo_id == RepoChunk.repo_id,
+                RepoFile.branch == RepoChunk.branch,
+                RepoFile.path == RepoChunk.path,
+                RepoFile.sha == RepoChunk.blob_sha,
+            ),
+        )
         .where(
             RepoChunk.repo_id == repo_id,
             RepoChunk.branch == branch,
@@ -73,6 +82,15 @@ async def keyword_search(
 
     trigram_statement = (
         select(RepoChunk, similarity)
+        .join(
+            RepoFile,
+            and_(
+                RepoFile.repo_id == RepoChunk.repo_id,
+                RepoFile.branch == RepoChunk.branch,
+                RepoFile.path == RepoChunk.path,
+                RepoFile.sha == RepoChunk.blob_sha,
+            ),
+        )
         .where(
             RepoChunk.repo_id == repo_id,
             RepoChunk.branch == branch,

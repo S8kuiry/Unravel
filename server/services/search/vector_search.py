@@ -1,10 +1,10 @@
 
 import logging
 import time
-from sqlalchemy import select, text
+from sqlalchemy import and_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models.github import RepoChunk
+from models.github import RepoChunk, RepoFile
 from services.embedding_service import embed_search_query
 
 logger = logging.getLogger(__name__)
@@ -37,6 +37,15 @@ async def vector_search(
 
     statement = (
         select(RepoChunk, distance)
+        .join(
+            RepoFile,
+            and_(
+                RepoFile.repo_id == RepoChunk.repo_id,
+                RepoFile.branch == RepoChunk.branch,
+                RepoFile.path == RepoChunk.path,
+                RepoFile.sha == RepoChunk.blob_sha,
+            ),
+        )
         .where(
             RepoChunk.repo_id == repo_id,
             RepoChunk.branch == branch,

@@ -666,7 +666,22 @@ async def hydrate_repository(
 
     wanted = {p: s for p, s in files.items() if have.get(p) != s}
     if not wanted:
-        return {"status": "complete", "stored": 0, "missing": 0}
+        # Cached content may be current even if its earlier indexing job was
+        # skipped or failed. Re-scan eligible files before returning.
+        indexing_result = await enqueue_fetched_files_for_indexing(
+            db=db,
+            repo_id=repo_id,
+            branch=branch,
+        )
+        await db.commit()
+        if indexing_result.get("created", 0) > 0:
+            await send_indexing_event(repo_id=repo_id, branch=branch)
+        return {
+            "status": "complete",
+            "stored": 0,
+            "missing": 0,
+            "queued": indexing_result.get("created", 0),
+        }
 
     async with make_client() as client:
         fetched ,binary = await fetch_tarball_contents(
