@@ -415,6 +415,61 @@ async def prepare_repo_chunks(
             if reusable:
                 return True
 
+            # Check if another branch already has embedded chunks for this exact
+            # (repo_id, path, blob_sha). If so, copy them instead of re-embedding.
+            source_branch_row = await db.execute(
+                select(RepoChunk.branch)
+                .where(
+                    RepoChunk.repo_id == repo_id,
+                    RepoChunk.path == path,
+                    RepoChunk.blob_sha == blob_sha,
+                    RepoChunk.branch != branch,
+                    RepoChunk.embedding.is_not(None),
+                )
+                .limit(1)
+            )
+            source_branch = source_branch_row.scalar_one_or_none()
+
+            if source_branch is not None:
+                source_chunks_result = await db.execute(
+                    select(RepoChunk)
+                    .where(
+                        RepoChunk.repo_id == repo_id,
+                        RepoChunk.branch == source_branch,
+                        RepoChunk.path == path,
+                        RepoChunk.blob_sha == blob_sha,
+                        RepoChunk.embedding.is_not(None),
+                    )
+                    .order_by(RepoChunk.chunk_index)
+                )
+                source_chunks = source_chunks_result.scalars().all()
+
+                if source_chunks:
+                    await db.execute(
+                        delete(RepoChunk).where(
+                            RepoChunk.repo_id == repo_id,
+                            RepoChunk.branch == branch,
+                            RepoChunk.path == path,
+                        )
+                    )
+                    for src in source_chunks:
+                        db.add(
+                            RepoChunk(
+                                repo_id=repo_id,
+                                branch=branch,
+                                path=path,
+                                chunk_index=src.chunk_index,
+                                name=src.name,
+                                blob_sha=src.blob_sha,
+                                content=src.content,
+                                start_line=src.start_line,
+                                end_line=src.end_line,
+                                search_vector=src.search_vector,
+                                embedding=src.embedding,
+                            )
+                        )
+                    return True
+
             # Option A: replace old chunks with the new version.
             # This intentionally removes old searchable chunks
             # while the new version is being embedded.

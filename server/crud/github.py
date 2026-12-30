@@ -604,20 +604,6 @@ async def get_repository_file_contents(
 
         results = await asyncio.gather(*(fetch_single_file(p) for p in paths))
 
-        indexing_result = await enqueue_fetched_files_for_indexing(
-            db=db,
-            repo_id=db_repo.id,
-            branch=branch,
-        )
-        await db.commit()
-
-        print(f"Indexing queue (lazy fetch): {indexing_result}")
-        if indexing_result.get("created", 0) > 0:
-            await send_indexing_event(
-                repo_id=db_repo.id,
-                branch=branch,
-            )
-
         return results
 
 
@@ -666,16 +652,6 @@ async def hydrate_repository(
 
     wanted = {p: s for p, s in files.items() if have.get(p) != s}
     if not wanted:
-        # Cached content may be current even if its earlier indexing job was
-        # skipped or failed. Re-scan eligible files before returning.
-        indexing_result = await enqueue_fetched_files_for_indexing(
-            db=db,
-            repo_id=repo_id,
-            branch=branch,
-        )
-        await db.commit()
-        if indexing_result.get("created", 0) > 0:
-            await send_indexing_event(repo_id=repo_id, branch=branch)
         return {
             "status": "complete",
             "stored": 0,
@@ -742,25 +718,6 @@ async def hydrate_repository(
             )
         )
         await db.commit()
-
-   # ==========================================
-    # STEP 4: Enqueue the newly fetched files for indexing
-    # ==========================================
-    indexing_result = await enqueue_fetched_files_for_indexing(
-        db=db,
-        repo_id=repo_id,
-        branch=branch,
-    )
-    await db.commit()
-    
-    # Fixed: Use indexing_result instead of the reused database 'result' object
-    if indexing_result.get("created", 0) > 0:
-        await send_indexing_event(
-            repo_id=repo_id,
-            branch=branch,
-        )
-        
-    print(f"Indexing queue: {indexing_result}")
 
     missing = len(wanted) - len(fetched) - len(binary)
     return {

@@ -21,3 +21,63 @@ export async function testChunkFile(path: string, content: string) {
 
     return await response.json();
 }
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+export type IndexStatusState = "idle" | "indexing" | "indexed" | "stale";
+
+export interface RepositoryIndexStatus {
+    status: IndexStatusState;
+    changed_files: string[];
+    total_files: number;
+    indexed_files: number;
+}
+
+export async function getRepositoryIndexStatus(
+    token: string,
+    repoId: string,
+    branch: string
+): Promise<RepositoryIndexStatus> {
+    const response = await fetch(
+        `${API_URL}/ingestion/repositories/${encodeURIComponent(
+            repoId
+        )}/index-status?branch=${encodeURIComponent(branch)}`,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        }
+    );
+
+    if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.detail || "Failed to fetch index status");
+    }
+
+    return await response.json();
+}
+
+export async function startRepositoryIndexing(
+    token: string,
+    repoId: string,
+    branch: string
+): Promise<{ status: string; created: number }> {
+    const response = await fetch(
+        `${API_URL}/ingestion/repositories/${encodeURIComponent(
+            repoId
+        )}/index?branch=${encodeURIComponent(branch)}`,
+        {
+            method: "POST",
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        }
+    );
+
+    if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.detail || "Failed to start indexing");
+    }
+
+    return await response.json();
+}
