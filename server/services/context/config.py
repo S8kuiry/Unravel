@@ -12,7 +12,12 @@ class ContextConfig(BaseModel):
     # This is the only limit we enforce. Output is never capped.
     max_input_tokens: int = Field(default=8000, gt=0)
 
+    # Number of recent turns kept raw outside the summarised history window.
+    # A "turn" = one user query + all assistant/tool messages until the next user query.
+    recent_turns: int = Field(default=6, gt=0)
+
     # Number of recent exchanges kept raw outside the summarised history window.
+    # (Legacy field — retained for backward compatibility.)
     summary_window_exchanges: int = Field(default=4, gt=0)
 
     # Model used for summarisation when input exceeds max_input_tokens.
@@ -28,6 +33,9 @@ class ContextConfig(BaseModel):
         return cls(
             max_input_tokens=int(
                 os.getenv("CONTEXT_INPUT_BUDGET", "6000")
+            ),
+            recent_turns=int(
+                os.getenv("CONTEXT_RECENT_TURNS", "6")
             ),
             summary_window_exchanges=int(
                 os.getenv("CONTEXT_RECENT_LIMIT", "6")

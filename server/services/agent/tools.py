@@ -17,6 +17,7 @@ from tools.repository_tools import (
     read_file_range as _read_file_range,
     read_multiple_files as _read_multiple_files,
     find_references as _find_references,
+    get_index_status as _get_index_status,
 )
 from utils.formatter import format_tool_result
 
@@ -369,6 +370,27 @@ async def find_references(
 
 
 # ============================================================
+# 9. Get index status
+# ============================================================
+
+@tool
+async def get_index_status(
+    runtime: ToolRuntime[RuntimeContext, AgentState],
+) -> str:
+    """
+    Get the indexing status of the current repository branch.
+    Returns whether the repo is indexed, total files, total chunks,
+    embedded chunks, pending chunks, and readiness status.
+    Use before relying on semantic search results.
+    """
+
+    return await _execute_repository_tool(
+        runtime,
+        _get_index_status,
+    )
+
+
+# ============================================================
 # Tool registry
 # ============================================================
 
@@ -381,6 +403,7 @@ REPOSITORY_TOOLS = [
     read_file_range,
     read_multiple_files,
     find_references,
+    get_index_status,
 ]
 
 

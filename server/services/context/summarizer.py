@@ -18,6 +18,7 @@ class ConversationSummarizer:
     async def summarize(
         self,
         messages: list[dict],
+        model: str | None = None,
     ) -> str:
 
         if not messages:
@@ -38,7 +39,7 @@ class ConversationSummarizer:
 
         response = await self.llm.generate(
             messages=prompt_messages,
-            model=self.config.summary_model,
+            model=model or self.config.summary_model,
             max_tokens=500,
         )
 

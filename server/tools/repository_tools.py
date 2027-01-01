@@ -345,6 +345,114 @@ async def search_file_content(
 
 
 
+async def get_index_status(
+    db: AsyncSession,
+    repo_id: UUID,
+    branch: str,
+) -> dict:
+    """
+    Get indexing status for a repository branch.
+
+    Returns has_files, total_files, total_chunks, embedded_chunks,
+    pending_chunks, status, and is_indexed.
+    """
+
+    # Check whether the selected branch has any synced files.
+    has_files_query = (
+        select(RepoFile.id)
+        .where(
+            RepoFile.repo_id == repo_id,
+            RepoFile.branch == branch,
+        )
+        .exists()
+    )
+
+    # Total synced files for this branch.
+    total_files_query = (
+        select(func.count())
+        .select_from(RepoFile)
+        .where(
+            RepoFile.repo_id == repo_id,
+            RepoFile.branch == branch,
+        )
+        .scalar_subquery()
+    )
+
+    # Count all stored chunks for this branch whose SHA matches the current file version.
+    total_chunks_query = (
+        select(func.count())
+        .select_from(RepoChunk)
+        .where(
+            RepoChunk.repo_id == repo_id,
+            RepoChunk.branch == branch,
+            RepoChunk.blob_sha
+            == select(RepoFile.sha)
+            .where(
+                RepoFile.repo_id == RepoChunk.repo_id,
+                RepoFile.branch == RepoChunk.branch,
+                RepoFile.path == RepoChunk.path,
+            )
+            .scalar_subquery(),
+        )
+        .scalar_subquery()
+    )
+
+    # COUNT(column) excludes NULL values -> counts only chunks with embeddings.
+    embedded_chunks_query = (
+        select(func.count(RepoChunk.embedding))
+        .select_from(RepoChunk)
+        .where(
+            RepoChunk.repo_id == repo_id,
+            RepoChunk.branch == branch,
+            RepoChunk.blob_sha
+            == select(RepoFile.sha)
+            .where(
+                RepoFile.repo_id == RepoChunk.repo_id,
+                RepoFile.branch == RepoChunk.branch,
+                RepoFile.path == RepoChunk.path,
+            )
+            .scalar_subquery(),
+        )
+    )
+
+    statement = select(
+        has_files_query.label("has_files"),
+        total_files_query.label("total_files"),
+        total_chunks_query.label("total_chunks"),
+        embedded_chunks_query.label("embedded_chunks"),
+    )
+
+    result = await db.execute(statement)
+    row = result.one()
+
+    has_files = bool(row.has_files)
+    total_files = row.total_files
+    total_chunks = row.total_chunks
+    embedded_chunks = row.embedded_chunks
+    pending_chunks = total_chunks - embedded_chunks
+
+    if not has_files:
+        status = "no_files"
+    elif total_chunks == 0:
+        status = "files_without_chunks"
+    elif embedded_chunks == 0:
+        status = "chunks_without_embeddings"
+    elif embedded_chunks < total_chunks:
+        status = "partially_embedded"
+    else:
+        status = "embeddings_ready"
+
+    return {
+        "has_files": has_files,
+        "total_files": total_files,
+        "total_chunks": total_chunks,
+        "embedded_chunks": embedded_chunks,
+        "pending_chunks": pending_chunks,
+        "status": status,
+        "is_indexed": total_chunks > 0,
+    }
+
+
 async def find_references(
     db: AsyncSession,
     repo_id: UUID,

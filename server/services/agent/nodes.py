@@ -47,10 +47,30 @@ def _protected_tail_start(rest: list[dict]) -> int:
     return max(0, len(rest) - 1)
 
 
+def _group_into_turns(rest: list[dict]) -> list[list[dict]]:
+    """
+    Group a flat list of non-system messages into turns.
+    Each turn starts at a user message and includes all subsequent
+    assistant/tool messages until the next user message.
+    """
+    turns = []
+    current = []
+    for msg in rest:
+        if msg.get("role") == "user" and current:
+            turns.append(current)
+            current = [msg]
+        else:
+            current.append(msg)
+    if current:
+        turns.append(current)
+    return turns
+
+
 async def _bound_messages(
     messages: list[dict],
     tools: list[dict] | None,
     budget: int,
+    model: str | None = None,
 ) -> list[dict]:
     """
     Keep the request under ``budget`` tokens by:
@@ -59,44 +79,69 @@ async def _bound_messages(
     Never drops the protected tail so Gemini always receives non-empty contents.
     """
 
-    if _token_counter.count_request(messages, tools) <= budget:
-        return messages
-
     system = [m for m in messages if m.get("role") == "system"]
     rest = [m for m in messages if m.get("role") != "system"]
 
     if not rest:
         return system
 
-    recent_limit = _context_config.summary_window_exchanges
-    if len(rest) > recent_limit:
-        older = rest[:-recent_limit]
-        recent = rest[-recent_limit:]
+    # Group into turns: each turn starts at a user message.
+    turns = _group_into_turns(rest)
+    current_turn = turns[-1] if turns else []
+    history_turns = turns[:-1] if len(turns) > 1 else []
+
+    # No history — single turn, return as-is.
+    if not history_turns:
+        return system + current_turn
+
+    # Summarize the last N historical turns, drop older.
+    recent_limit = _context_config.recent_turns
+    to_summarize_turns = history_turns[-recent_limit:]
+    to_drop_turns = history_turns[:-recent_limit] if len(history_turns) > recent_limit else []
+
+    older_messages = [msg for turn in to_summarize_turns for msg in turn]
+
+    summary = None
+    if older_messages:
         try:
-            # summary_gateway = LLMGateway.for_model(_context_config.summary_model)
-            summary_gateway = _context_config.summary_model
-            logger.info('summary model'+summary_gateway)
-            summarizer = ConversationSummarizer(summary_gateway, _context_config)
-            summary = await summarizer.summarize(older)
-            if summary:
-                system = system + [
-                    {
-                        "role": "system",
-                        "content": f"Summary of earlier conversation:\n{summary}",
-                    }
-                ]
-                rest = recent
+            groq_gateway = LLMGateway(provider="groq")
+            for attempt in range(3):
+                try:
+                    summarizer = ConversationSummarizer(groq_gateway, _context_config)
+                    summary = await summarizer.summarize(older_messages)
+                    if summary:
+                        break
+                except Exception as exc:
+                    logger.warning(
+                        "Groq summarization attempt %d failed: %s", attempt + 1, exc
+                    )
+                    continue
+
+            if not summary and model:
+                fallback_gateway = LLMGateway.for_model(model)
+                summarizer = ConversationSummarizer(fallback_gateway, _context_config)
+                summary = await summarizer.summarize(older_messages, model=model)
         except Exception as exc:
             logger.warning("Failed to summarize older messages: %s", exc)
 
-    tail_start = _protected_tail_start(rest)
-    droppable = rest[:tail_start]
-    protected = rest[tail_start:]
+    # Build result system messages.
+    result_system = list(system)
+    if summary:
+        result_system.append({
+            "role": "system",
+            "content": f"Summary of earlier conversation:\n{summary}",
+        })
+    else:
+        # Summarization failed — keep raw messages from the N turns (droppable).
+        to_drop_turns = to_summarize_turns + to_drop_turns
 
-    while droppable and _token_counter.count_request(system + droppable + protected, tools) > budget:
+    # Dropping: only from older historical turns (beyond N).
+    # Budget check excludes current turn and tool schemas.
+    droppable = [msg for turn in to_drop_turns for msg in turn]
+    while droppable and _token_counter.count_messages(result_system + droppable) > budget:
         droppable = droppable[1:]
 
-    return system + droppable + protected
+    return result_system + droppable + current_turn
 
 
 # ============================================================
@@ -310,6 +355,7 @@ async def call_model(
         groq_messages,
         GROQ_TOOL_SCHEMAS,
         _context_config.max_input_tokens,
+        model=runtime.context.model,
     )
 
     logger.info(
